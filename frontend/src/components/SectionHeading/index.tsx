@@ -2,27 +2,27 @@ type Props = {
   eyebrow?: string | null;
   title?: string | null;
   text?: string | null;
-  tone?: "light" | "dark";
   align?: "left" | "center";
   className?: string;
 };
 
-// Nadtitulek (malý barevný text VELKÝMI PÍSMENY) + nadpis + text – rytmus celého webu.
-export function SectionHeading({ eyebrow, title, text, tone = "light", align = "left", className = "" }: Props) {
-  const dark = tone === "dark";
+// Nadtitulek (drobný technický popisek v Geist Mono s linkou) + nadpis + text – rytmus celého webu.
+export function SectionHeading({ eyebrow, title, text, align = "left", className = "" }: Props) {
+  const center = align === "center";
   return (
-    <div data-reveal className={`${align === "center" ? "mx-auto text-center" : ""} max-w-3xl ${className}`}>
+    <div data-reveal className={`${center ? "mx-auto text-center" : ""} max-w-3xl ${className}`}>
       {eyebrow && (
-        <p className={`text-sm font-semibold tracking-wider uppercase ${dark ? "text-brand-500" : "text-brand-700"}`}>
+        <p
+          className={`flex items-center gap-3 font-mono text-xs font-medium tracking-[0.18em] text-brand-400 uppercase ${center ? "justify-center" : ""}`}
+        >
+          <span aria-hidden="true" className="h-px w-6 bg-brand-400/60" />
           {eyebrow}
         </p>
       )}
       {title && (
-        <h2 className={`mt-3 text-3xl font-semibold tracking-tight text-balance md:text-5xl ${dark ? "text-white" : "text-ink"}`}>
-          {title}
-        </h2>
+        <h2 className="mt-5 text-3xl font-semibold tracking-tight text-balance text-fg md:text-5xl md:leading-[1.1]">{title}</h2>
       )}
-      {text && <p className={`mt-5 text-lg leading-relaxed ${dark ? "text-white/75" : "text-ink/70"}`}>{text}</p>}
+      {text && <p className="mt-6 text-lg leading-relaxed text-pretty text-muted">{text}</p>}
     </div>
   );
 }

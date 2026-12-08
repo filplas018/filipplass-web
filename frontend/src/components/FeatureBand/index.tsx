@@ -8,14 +8,15 @@ type Props = {
   children: ReactNode;
 };
 
-// Tmavá sekce přes celou šířku se ztmavenou fotkou v pozadí („Proč my“).
+// Nejtmavší pruh přes celou šířku se ztlumenou fotkou v pozadí – k horní a dolní hraně pruhu
+// i k okrajům plynule vybledne do podkladu.
 export function FeatureBand({ imageUrl, children }: Props) {
   return (
-    <section className="relative isolate overflow-hidden bg-ink py-24 md:py-32">
+    <section className="relative isolate overflow-hidden border-y border-line bg-deep py-24 md:py-32">
       {imageUrl && (
         <>
-          <Image src={imageUrl} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-40" />
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-r from-ink via-ink/85 to-ink/40" />
+          <Image src={imageUrl} alt="" fill sizes="100vw" className="mask-fade-center -z-20 object-cover opacity-30 saturate-[0.8]" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-b from-deep/70 via-deep/40 to-deep/90" />
         </>
       )}
       <Container>{children}</Container>

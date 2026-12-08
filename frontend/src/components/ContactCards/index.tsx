@@ -8,12 +8,11 @@ import { revealDelay } from "@/lib/reveal";
 
 type Props = {
   contacts: ContactItem[];
-  tone?: "light" | "dark";
 };
 
 // Šířka kartičky od lg výš; řada je tak široká, kolik karet se do ní má vejít (CSS proměnné níže)
-const CARD_REM = 17;
-const GAP_REM = 1.5;
+const CARD_REM = 18;
+const GAP_REM = 1.25;
 
 /**
  * Kolik karet dát do řady, aby řady byly co nejvyrovnanější: 5 → 3 + 2, 6 → 3 + 3, 7 → 4 + 3
@@ -27,43 +26,44 @@ function rowWidth(columns: number): string {
   return `${columns * CARD_REM + (columns - 1) * GAP_REM}rem`;
 }
 
-// Malé kartičky kontaktních osob vedle sebe (blok Kontaktní osoby): fotka nebo silueta, jméno, pozice,
+// Kartičky kontaktních osob vedle sebe (blok Kontaktní osoby): fotka nebo silueta, jméno, pozice,
 // telefon a e-mail. Mobil 1 v řadě, tablet 2, od lg vyrovnané řady po nejvýš 3, od xl po nejvýš 4.
-export function ContactCards({ contacts, tone = "light" }: Props) {
-  const dark = tone === "dark";
+// Jediná osoba = jedna karta přes celou šířku s údaji vedle sebe (žádné prázdné místo vedle ní).
+export function ContactCards({ contacts }: Props) {
+  const single = contacts.length === 1;
   const rows = {
     "--contacts-row-lg": rowWidth(balancedColumns(contacts.length, 3)),
     "--contacts-row-xl": rowWidth(balancedColumns(contacts.length, 4)),
   } as CSSProperties;
-  const icon = `size-4 shrink-0 ${dark ? "text-brand-500" : "text-brand-700"}`;
-  const link = `font-medium break-all underline-offset-4 hover:underline ${dark ? "text-white" : "text-ink"}`;
+  const link = "font-medium break-all text-fg underline-offset-4 transition-colors hover:text-brand-300 hover:underline";
 
   return (
-    <ul
-      style={rows}
-      className="flex flex-wrap gap-6 lg:max-w-(--contacts-row-lg) xl:max-w-(--contacts-row-xl)"
-    >
+    <ul style={single ? undefined : rows} className={single ? "grid" : "flex flex-wrap gap-5 lg:max-w-(--contacts-row-lg) xl:max-w-(--contacts-row-xl)"}>
       {contacts.map((contact, index) => (
         <li
           key={contact.id}
           data-reveal
           style={revealDelay(index)}
-          className={`w-full p-6 sm:w-[calc((100%-1.5rem)/2)] lg:w-68 ${dark ? "bg-ink-soft text-white" : "bg-white text-ink"}`}
+          className={`rounded-3xl border border-line bg-raised/60 p-7 ${single ? "grid gap-6 sm:grid-cols-[auto_1fr] sm:items-center md:grid-cols-[auto_1fr_auto] md:gap-10 md:p-10" : "w-full sm:w-[calc((100%-1.25rem)/2)] lg:w-72"}`}
         >
-          <div className={`relative size-20 overflow-hidden rounded-full ${dark ? "bg-white/10" : "bg-surface"}`}>
+          <div className="relative size-16 overflow-hidden rounded-full border border-line bg-elevated">
             {contact.photo ? (
-              <Image src={contact.photo} alt="" fill sizes="80px" className="object-cover" />
+              <Image src={contact.photo} alt="" fill sizes="64px" className="object-cover" />
             ) : (
-              <Silhouette variant={contact.silhouette} className={dark ? "text-white/35" : "text-ink/25"} />
+              <Silhouette variant={contact.silhouette} className="text-white/25" />
             )}
           </div>
-          <h3 className="mt-5 text-lg font-semibold">{contact.name}</h3>
-          {contact.position && <p className={`mt-1 text-sm ${dark ? "text-white/70" : "text-ink/70"}`}>{contact.position}</p>}
+          <div className={single ? "" : "mt-6"}>
+            <h3 className="text-lg font-semibold tracking-tight text-fg">{contact.name}</h3>
+            {contact.position && <p className="mt-1 text-sm text-muted">{contact.position}</p>}
+          </div>
           {(contact.phone || contact.email) && (
-            <ul className="mt-4 grid gap-2 text-sm">
+            <ul
+              className={`grid gap-2.5 text-sm ${single ? "border-t border-line pt-5 sm:col-span-2 md:col-span-1 md:border-t-0 md:border-l md:pt-0 md:pl-10 md:text-base" : "mt-6 border-t border-line pt-5"}`}
+            >
               {contact.phone && (
-                <li className="flex items-center gap-2.5">
-                  <Phone aria-hidden="true" className={icon} />
+                <li className="flex items-center gap-3">
+                  <Phone aria-hidden="true" className="size-4 shrink-0 text-brand-400" />
                   <a href={phoneHref(contact.phone)} className={link}>
                     <span className="sr-only">Telefon: </span>
                     {contact.phone}
@@ -71,8 +71,8 @@ export function ContactCards({ contacts, tone = "light" }: Props) {
                 </li>
               )}
               {contact.email && (
-                <li className="flex items-center gap-2.5">
-                  <Mail aria-hidden="true" className={icon} />
+                <li className="flex items-center gap-3">
+                  <Mail aria-hidden="true" className="size-4 shrink-0 text-brand-400" />
                   <a href={emailHref(contact.email)} className={link}>
                     <span className="sr-only">E-mail: </span>
                     {contact.email}

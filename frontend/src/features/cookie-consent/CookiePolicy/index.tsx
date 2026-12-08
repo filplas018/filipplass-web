@@ -40,12 +40,12 @@ const COOKIES = [
 
 // Sekce Cookies na stránce Ochrana osobních údajů (Nastavení webu). Řídí ji kód, ne text v CMS: podle
 // GTM_ID vždy odpovídá tomu, co web skutečně ukládá, i když se měření zapne nebo vypne až po spuštění.
-// Navazuje na textový blok stránky (bílé pozadí), proto bez horního odsazení.
+// Navazuje na textový blok stránky (podklad stránky), proto bez horního odsazení.
 export function CookiePolicy({ gtmEnabled }: Props) {
   return (
-    <section className="bg-white pb-20 text-ink md:pb-28">
+    <section className="pb-24 md:pb-32">
       <Container className="max-w-4xl">
-        <div className="prose-content text-lg text-ink/80">
+        <div className="prose-content text-lg text-muted">
           <h2>Cookies</h2>
           {gtmEnabled ? (
             <>

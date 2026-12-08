@@ -39,7 +39,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
         imageUrl={article.coverUrl}
         eyebrow={
           <>
-            <Link href="/blog" className="hover:text-white">
+            <Link href="/blog" className="transition-colors hover:text-fg">
               ← Všechny články
             </Link>
             {article.published_at && (
@@ -52,7 +52,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
         }
       />
       {article.content && (
-        <Container className="max-w-3xl py-20 text-lg md:py-28">
+        <Container className="max-w-3xl py-20 text-lg text-muted md:py-28">
           <Markdown content={article.content} />
         </Container>
       )}

@@ -15,9 +15,9 @@ export async function LocationsBlock({ block }: { block: BlockItems["block_locat
         {locations.map((location) => (
           <LocationCard key={location.id} location={location}>
             {(location.cta_title || location.cta_text || location.cta_label) && (
-              <div className="border-t-4 border-brand-500 bg-surface p-6">
-                {location.cta_title && <p className="text-lg font-semibold">{location.cta_title}</p>}
-                {location.cta_text && <p className="mt-2 text-ink/70">{location.cta_text}</p>}
+              <div className="rounded-2xl border border-line bg-elevated/50 p-6">
+                {location.cta_title && <p className="text-lg font-semibold text-fg">{location.cta_title}</p>}
+                {location.cta_text && <p className="mt-2 text-muted">{location.cta_text}</p>}
                 {location.cta_label && location.cta_url && (
                   <ButtonLink href={location.cta_url} arrow className="mt-5">
                     {location.cta_label}
