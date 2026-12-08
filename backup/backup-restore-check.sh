@@ -7,10 +7,6 @@
 #   2. obnoví ho do DOČASNÉ databáze (RESTORE_CHECK_DB, compose: <slug>_restore_check) na stejném
 #      PostgreSQL – žádný další Postgres kontejner (paměť serveru); živé databáze se nedotkne
 #   3. kontrola obsahu: tabulky Directusu existují a nejsou prázdné
-# >>> backend
-#      a app.alembic_version odpovídá head migraci aktuálního image backendu (RESTORE_CHECK_ALEMBIC_HEAD,
-#      zjišťuje wrapper)
-# <<< backend
 #   4. kontrola souborů: každý directus_files.filename_disk je v <cíl>/media/current nebo v archivu
 #      s razítkem >= razítko dumpu (= co obnoví postup v backup/README.md)
 #
@@ -137,9 +133,6 @@ summary="$WORK_DIR/summary.txt"
 echo "  tabulka                          v záloze    živá DB" > "$summary"
 # Tabulky, které musí v obnovené DB být a nesmí být prázdné (migrace Directusu a FastAPI, admin)
 tables="public.directus_migrations public.directus_users public.directus_files"
-# >>> backend
-tables="app.alembic_version $tables"
-# <<< backend
 for table in $tables; do
   if ! table_exists "$RESTORE_DB" "$table"; then
     problem "v obnovené databázi chybí tabulka $table"
@@ -157,19 +150,6 @@ for table in $tables; do
     *) [ "$restored" -gt 0 ] || problem "tabulka $table je v obnovené databázi prázdná" ;;
   esac
 done
-# >>> backend
-
-if table_exists "$RESTORE_DB" app.alembic_version; then
-  restored_head="$(sql "$RESTORE_DB" "SELECT string_agg(version_num, ' ' ORDER BY version_num) FROM app.alembic_version")"
-  if [ -z "$ALEMBIC_HEAD" ]; then
-    log "Verze migrací v záloze: $restored_head (RESTORE_CHECK_ALEMBIC_HEAD nezadán – neporovnávám s kódem)."
-  elif [ "$restored_head" != "$ALEMBIC_HEAD" ]; then
-    problem "migrace v záloze ($restored_head) neodpovídají head migraci backendu ($ALEMBIC_HEAD) – po obnově by backend neodpovídal schématu"
-  else
-    log "Migrace v záloze odpovídají head migraci backendu ($ALEMBIC_HEAD)."
-  fi
-fi
-# <<< backend
 
 # --- 4. Soubory v záloze médií -----------------------------------------------------------------
 referenced="$WORK_DIR/referenced.txt"

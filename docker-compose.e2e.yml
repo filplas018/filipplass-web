@@ -9,24 +9,10 @@ services:
     build:
       context: ./frontend
       target: runner
-    # >>> no-backend
     # E-maily do Mailpitu – formulář vrátí úspěch, jen když Mailpit zprávu přijal
     environment:
       EMAIL_BACKEND: mailpit
       MAILPIT_URL: http://${PROJECT_SLUG}_mailpit:8025
-    # <<< no-backend
-  # >>> backend
-
-  backend:
-    build:
-      context: ./backend
-      target: prod
-    environment:
-      # E-maily do Mailpitu – test ověří, že kontaktní formulář opravdu odešle zprávu
-      EMAIL_BACKEND: smtp
-      SMTP_HOST: ${PROJECT_SLUG}_mailpit
-      SMTP_PORT: "1025"
-  # <<< backend
 
   directus:
     build:

@@ -11,7 +11,7 @@ export default defineConfig({
   workers: 1,
   reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
   use: {
-    baseURL: process.env.E2E_BASE_URL ?? "https://launchpad.localhost",
+    baseURL: process.env.E2E_BASE_URL ?? "https://filipplass.localhost",
     ignoreHTTPSErrors: true,
     locale: "cs-CZ",
     trace: "retain-on-failure",

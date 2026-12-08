@@ -389,14 +389,8 @@ export const collections = {
             "",
             "## Jak dlouho",
             "",
-            // >>> backend
-            "Zprávy uchováváme po dobu nezbytnou k vyřízení dotazu, nejdéle 3 roky – poté je web automaticky " +
-              "smaže a ze záloh zmizí nejpozději o 30 dní později.",
-            // <<< backend
-            // >>> no-backend
             "Web zprávy z formuláře neukládá – rovnou je e-mailem předá do naší schránky. V ní zprávy uchováváme " +
               "po dobu nezbytnou k vyřízení dotazu, nejdéle 3 roky.",
-            // <<< no-backend
             "",
             "## Kdo s údaji pracuje",
             "",

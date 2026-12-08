@@ -1,7 +1,7 @@
 // Vygeneruje src/generated/directus.ts z běžícího Directusu (directus-sdk-typegen).
 // Generátor čte schéma přes /collections, /fields a /relations – potřebuje token administrátora.
 //
-//   DIRECTUS_URL=http://launchpad_directus:8055 DIRECTUS_TOKEN=<admin token> npm run types:cms
+//   DIRECTUS_URL=http://filipplass_directus:8055 DIRECTUS_TOKEN=<admin token> npm run types:cms
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 

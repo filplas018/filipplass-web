@@ -1,9 +1,10 @@
-# Launchpad Web Template
+# Filip Plass – web filipplass.cz
 
-Šablona pro klientské weby a blogy. Z GitHub šablony vznikne repozitář, `make init` vybere variantu
-s backendem nebo bez něj a po nastavení secretů se web po každém pushi do `main` otestuje, sestaví
-a nasadí. Obsah webu klient spravuje v Directusu: stránky skládá z bloků, upravuje menu, texty
-a fotky a určuje, kam chodí zprávy z formulářů.
+Web [filipplass.cz](https://filipplass.cz/) ve variantě bez backendu (kontaktní formulář přijímá route
+Next.js a posílá ho přes Brevo). Vznikl ze šablony
+[Launchpad Web Template](https://github.com/filplas018/launchpad-web-template), jejíž technické zadání
+(architektura, bezpečnost, zálohy, CI/CD) platí dál – kapitoly níže. Obsah webu se spravuje
+v Directusu na `cms.filipplass.cz`.
 
 Weby běží na sdíleném serveru u Forpsi (8 vCPU, 16 GB RAM) za centrální Caddy proxy z repozitáře
 [`forpsi-proxy`](https://github.com/filplas018/forpsi-proxy) (soukromý repozitář), dnes vedle
@@ -619,9 +620,8 @@ proměnnou repozitáře `PROJECT_SLUG`. V repozitáři šablony tedy běží jen
 ## Struktura repozitáře
 
 ```text
-launchpad-web-template/
+filipplass-web/
 ├── .github/                     # Dependabot, tests, build (GHCR), deploy, auto-merge, kontroly záloh
-├── backend/                     # FastAPI: app/core, app/modules (forms, health), Alembic, testy – jen s backendem
 ├── frontend/                    # Next.js: src/app, components, features, lib, generated; e2e/ (Playwright)
 ├── cms/                         # Dockerfile Directusu, directus-config (stav z directus-sync), seed/ výchozí obsah
 ├── backup/                      # Zálohovací kontejner (crond, backup-*.sh), postup obnovy v README

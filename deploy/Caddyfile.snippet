@@ -1,4 +1,4 @@
-# --- ${PROJECT_SLUG} (${SITE_DOMAIN}) – launchpad-web-template, vyrenderováno `make caddy-snippet` ---
+# --- ${PROJECT_SLUG} (${SITE_DOMAIN}) – filipplass-web, vyrenderováno `make caddy-snippet` ---
 ${SITE_DOMAIN} {
 	encode zstd gzip
 	# Web přijímá jen malé požadavky (formuláře v JSON) – větší tělo by backend načetl celé do paměti
@@ -17,18 +17,11 @@ ${SITE_DOMAIN} {
 		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
 		Content-Security-Policy "frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
 	}
-	# >>> backend
-	handle /api/* {
-		reverse_proxy ${PROJECT_SLUG}_backend:8000
-	}
-	# <<< backend
 	# Interní endpointy Next.js (revalidace) jsou dostupné jen z Docker sítě
 	handle /internal/* {
 		respond 404
 	}
-	# >>> no-backend
 	# Bez backendu i /api/* – kontaktní formulář přijímá route frontendu (/api/forms/contact)
-	# <<< no-backend
 	handle {
 		reverse_proxy ${PROJECT_SLUG}_frontend:3000
 	}

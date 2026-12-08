@@ -34,11 +34,6 @@ jobs:
           - service: frontend
             context: frontend
             target: runner
-          # >>> backend
-          - service: backend
-            context: backend
-            target: prod
-          # <<< backend
           - service: directus
             context: cms
             target: ""

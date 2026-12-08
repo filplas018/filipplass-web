@@ -4,12 +4,7 @@ import { adminToken, CMS_URL, dismissCookieBanner } from "../env";
 
 // Rate limit formuláře je 5 odeslání za minutu z jedné IP – tento soubor odesílá třikrát.
 // Stav 429 a směrování na e-mail provozovny pokrývají unit testy.
-// >>> backend
-// Odpověď 200 = backend zprávu uložil (e-mail do Mailpitu ověřují testy backendu).
-// <<< backend
-// >>> no-backend
 // Odpověď 200 = Mailpit zprávu přijal (bez toho route frontendu vrátí chybu).
-// <<< no-backend
 
 // ID provozovny vybrané v bloku Formulář na dané stránce (seed: obě stránky → Kancelář Praha)
 async function locationId(cms: APIRequestContext, name: string): Promise<number> {

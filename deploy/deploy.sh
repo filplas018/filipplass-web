@@ -12,12 +12,7 @@
 # Postup:
 #   1. kontrola .env – chybí-li povinná proměnná, nic se nenasadí (běžící aplikace zůstane)
 #   2. stažení image, záloha DB a médií (běží-li postgres) – migrace nikdy bez čerstvé zálohy
-# >>> backend
-#   3. postgres + redis, migrace Alembicu PŘED startem nového backendu, Directus (migruje své
-# <<< backend
-# >>> no-backend
 #   3. postgres, Directus (migruje své
-# <<< no-backend
 #      systémové tabulky při startu), directus-sync (schéma, role, oprávnění, Flows z image)
 #      a výchozí obsah do prázdného CMS (cms/seed)
 #   4. zbytek kompozice, kontroly (health endpointy, kontejnery, zápis do R2), úklid imagí
@@ -31,10 +26,6 @@ WAIT="--wait --wait-timeout 300"
 # Služby kompozice: databázové (start před migracemi) a ty, jejichž logy pomůžou při selhání startu
 DATA_SERVICES="postgres"
 APP_SERVICES="frontend"
-# >>> backend
-DATA_SERVICES="$DATA_SERVICES redis"
-APP_SERVICES="$APP_SERVICES backend"
-# <<< backend
 
 error() {
   echo "::error::$*"
@@ -69,9 +60,6 @@ required="PROJECT_SLUG SITE_DOMAIN SITE_ENV DB_HOST_PORT IMAGE_REGISTRY IMAGE_TA
   POSTGRES_USER POSTGRES_PASSWORD DIRECTUS_DB_PASSWORD
   DIRECTUS_SECRET ADMIN_EMAIL ADMIN_PASSWORD DIRECTUS_ADMIN_TOKEN DIRECTUS_READ_TOKEN REVALIDATION_SECRET
   CONTACT_EMAIL_TO MAIL_FROM MAIL_FROM_NAME BREVO_API_KEY"
-# >>> backend
-required="$required APP_DB_PASSWORD RATE_LIMIT_SECRET"
-# <<< backend
 for key in $required; do
   [ -n "$(env_value "$key")" ] || missing="$missing $key"
 done
@@ -130,14 +118,6 @@ if ! $COMPOSE up -d $WAIT $DATA_SERVICES; then
   $COMPOSE logs --tail 80 $DATA_SERVICES || true
   exit 1
 fi
-# >>> backend
-
-step "Migrace databáze (Alembic) před startem nového backendu"
-if ! $COMPOSE run --rm --no-deps -T backend alembic upgrade head; then
-  error "Migrace selhala (výpis výše). Starý backend dál běží nad původním schématem; při částečně provedené migraci obnovte zálohu z kroku výše."
-  exit 1
-fi
-# <<< backend
 
 step "Directus"
 # Při startu migruje své systémové tabulky; první start založí admina a jeho token
@@ -185,15 +165,6 @@ fi
 
 step "Kontroly"
 # Healthchecky už prošly (--wait); tady navíc přímo endpointy, na které směruje Caddy
-# >>> backend
-if $COMPOSE exec -T backend python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=10)"; then
-  echo "Backend /api/health: OK"
-else
-  error "Backend neodpovídá na /api/health (DB nebo Redis nedostupné?)."
-  $COMPOSE logs --tail 80 backend || true
-  failed=1
-fi
-# <<< backend
 if $COMPOSE exec -T frontend node -e "fetch('http://127.0.0.1:3000/').then((r) => process.exit(r.status === 200 ? 0 : 1), () => process.exit(1))"; then
   echo "Frontend /: HTTP 200"
 else

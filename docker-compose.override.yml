@@ -11,29 +11,10 @@ services:
       # Závislosti a build cache zůstávají z image / kontejneru, ne z hostitele
       - /app/node_modules
       - /app/.next
-      # >>> backend
-      # Zdroj API typů (npm run types:api čte ../backend/openapi.json)
-      - ./backend:/backend:ro
-      # <<< backend
-    # >>> no-backend
     # E-maily z kontaktního formuláře do Mailpitu (HTTP API)
     environment:
       EMAIL_BACKEND: mailpit
       MAILPIT_URL: http://${PROJECT_SLUG}_mailpit:8025
-    # <<< no-backend
-  # >>> backend
-
-  backend:
-    build:
-      context: ./backend
-      target: dev
-    environment:
-      EMAIL_BACKEND: smtp
-      SMTP_HOST: ${PROJECT_SLUG}_mailpit
-      SMTP_PORT: "1025"
-    volumes:
-      - ./backend:/app
-  # <<< backend
 
   directus:
     build:

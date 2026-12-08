@@ -2,9 +2,9 @@ name: Kontrola záloh
 
 on:
   schedule:
-    # Po denní záloze ve 4:00 (Europe/Prague, backup/crontab). Cron na GitHubu je v UTC:
-    # 3:30 UTC = 5:30 letního / 4:30 zimního času. GitHub může spuštění o pár minut zpozdit.
-    - cron: "30 3 * * *"
+    # Po denní záloze v 1:00 (Europe/Prague, backup/crontab). Cron na GitHubu je v UTC:
+    # 0:30 UTC = 2:30 letního / 1:30 zimního času. GitHub může spuštění o pár minut zpozdit.
+    - cron: "30 0 * * *"
   workflow_dispatch:
 
 permissions:

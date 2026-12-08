@@ -1,8 +1,8 @@
 import type { Page } from "@playwright/test";
 
 // Proměnné prostředí E2E testů (nastavuje scripts/e2e.sh / CI)
-export const BASE_URL = (process.env.E2E_BASE_URL ?? "https://launchpad.localhost").replace(/\/+$/, "");
-export const CMS_URL = (process.env.E2E_CMS_URL ?? "https://cms.launchpad.localhost").replace(/\/+$/, "");
+export const BASE_URL = (process.env.E2E_BASE_URL ?? "https://filipplass.localhost").replace(/\/+$/, "");
+export const CMS_URL = (process.env.E2E_CMS_URL ?? "https://cms.filipplass.localhost").replace(/\/+$/, "");
 
 export function adminToken(): string {
   const token = process.env.E2E_ADMIN_TOKEN;

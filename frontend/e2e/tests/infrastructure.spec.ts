@@ -42,15 +42,6 @@ test.describe("směrování a indexace (mimo produkci)", () => {
 
     expect(response.status()).toBe(413);
   });
-  // >>> backend
-
-  test("/api/health jde na backend a vrací 200", async ({ request }) => {
-    const response = await request.get("/api/health");
-
-    expect(response.status()).toBe(200);
-    expect(await response.json()).toEqual({ status: "ok" });
-  });
-  // <<< backend
 });
 
 test.describe("Directus bez tokenu (veřejná role)", () => {

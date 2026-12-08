@@ -1,5 +1,5 @@
 {
-  "name": "launchpad-directus-extensions",
+  "name": "filipplass-directus-extensions",
   "private": true,
   "description": "Rozšíření vlastního image Directusu (cms/Dockerfile)",
   "dependencies": {

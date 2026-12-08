@@ -25,10 +25,6 @@ env_value() {
 # Bez backendu jen postgres, frontend, directus a caddy
 DATA_SERVICES="postgres"
 LOG_SERVICES="frontend directus caddy"
-# >>> backend
-DATA_SERVICES="$DATA_SERVICES redis"
-LOG_SERVICES="$LOG_SERVICES backend"
-# <<< backend
 
 cleanup() {
   status=$?
@@ -60,9 +56,6 @@ $COMPOSE build
 
 echo "==> Databáze, Directus a jeho stav z cms/"
 $COMPOSE up -d $WAIT $DATA_SERVICES
-# >>> backend
-$COMPOSE run --rm --no-deps -T backend alembic upgrade head
-# <<< backend
 $COMPOSE up -d $WAIT directus
 $COMPOSE exec -T directus directus-sync push
 $COMPOSE exec -T directus node /directus/access/deploy-token.mjs

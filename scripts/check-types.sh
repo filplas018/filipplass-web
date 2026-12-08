@@ -1,18 +1,11 @@
 #!/bin/sh
 # Kontrola, že vygenerované a commitnuté typy odpovídají API a CMS (GitHub Actions tests.yml):
 #
-# >>> backend
-#   - API: backend vypíše OpenAPI přes app.openapi() (bez běžícího serveru) → backend/openapi.json
-#     → openapi-typescript → frontend/src/generated/api.ts
-# <<< backend
 #   - CMS: dočasný Postgres + Directus (projekt z .env.e2e), na který se aplikuje stav z cms/
 #     (directus-sync push) → directus-sdk-typegen → frontend/src/generated/directus.ts
 #   - git diff --exit-code – změna API nebo CMS bez přegenerovaných typů neprojde
 #
 # Předpoklady: Node (npm ci ve frontend/), Docker. Lokálně se typy generují přes make types.
-# >>> backend
-# Pro API navíc uv.
-# <<< backend
 set -eu
 
 cd "$(dirname "$0")/.."
@@ -32,14 +25,6 @@ trap cleanup EXIT
 trap 'exit 130' INT TERM
 
 GENERATED="frontend/src/generated/"
-# >>> backend
-GENERATED="$GENERATED backend/openapi.json"
-
-echo "==> API: OpenAPI z backendu a TypeScript typy"
-(cd backend && uv run --frozen python -m app.openapi_export) > backend/openapi.json.tmp
-mv backend/openapi.json.tmp backend/openapi.json
-(cd frontend && npm run types:api)
-# <<< backend
 
 echo "==> CMS: dočasný Directus se stavem z cms/"
 EDGE="$(env_value PROJECT_SLUG)_edge"

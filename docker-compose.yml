@@ -9,11 +9,6 @@
 #
 # Služby dostávají jen proměnné, které potřebují (žádný společný env_file) – frontend nezná hesla
 # k databázi, backend klíče k R2.
-# >>> template
-#
-# Bloky „# >>> backend“ / „# >>> no-backend“ patří jen jedné variantě projektu – při založení
-# projektu je podle volby odstraní scripts/init-project.sh (README kap. 8).
-# <<< template
 name: ${PROJECT_SLUG:?Nastavte PROJECT_SLUG v .env}
 
 services:
@@ -27,14 +22,10 @@ services:
       DIRECTUS_PUBLIC_URL: https://cms.${SITE_DOMAIN}
       # Token jen pro čtení obsahu (cms/access/web-reader.mjs) – veřejná role vidí jen obrázky a videa
       DIRECTUS_READ_TOKEN: ${DIRECTUS_READ_TOKEN:?Nastavte DIRECTUS_READ_TOKEN v .env}
-      # >>> backend
-      API_INTERNAL_URL: http://${PROJECT_SLUG}_backend:8000
-      # <<< backend
       REVALIDATION_SECRET: ${REVALIDATION_SECRET}
       SENTRY_DSN: ${SENTRY_DSN_FRONTEND:-}
       GTM_ID: ${GTM_ID:-}
       TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
-      # >>> no-backend
       # Kontaktní formulář přijímá a e-mailem doručuje frontend (src/app/api/forms/contact)
       TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
       EMAIL_BACKEND: brevo
@@ -43,7 +34,6 @@ services:
       MAIL_FROM_NAME: ${MAIL_FROM_NAME}
       # Příjemce formuláře se čte z Directusu (provozovna z bloku formuláře); CONTACT_EMAIL_TO je záloha
       CONTACT_EMAIL_TO: ${CONTACT_EMAIL_TO}
-      # <<< no-backend
     healthcheck:
       test:
         - CMD
@@ -58,46 +48,6 @@ services:
     # Do sítě data nepatří – Next.js nepřistupuje k databázi ani Redisu.
     networks:
       - edge
-  # >>> backend
-
-  backend:
-    image: ${IMAGE_REGISTRY:-local}/${PROJECT_SLUG}-backend:${IMAGE_TAG:-dev}
-    container_name: ${PROJECT_SLUG}_backend
-    environment:
-      ENVIRONMENT: ${SITE_ENV}
-      DATABASE_URL: postgresql+psycopg://app:${APP_DB_PASSWORD}@${PROJECT_SLUG}_postgres:5432/${PROJECT_SLUG}
-      REDIS_URL: redis://${PROJECT_SLUG}_redis:6379/0
-      RATE_LIMIT_SECRET: ${RATE_LIMIT_SECRET}
-      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
-      SENTRY_DSN: ${SENTRY_DSN_BACKEND:-}
-      EMAIL_BACKEND: brevo
-      BREVO_API_KEY: ${BREVO_API_KEY:-}
-      MAIL_FROM: ${MAIL_FROM}
-      MAIL_FROM_NAME: ${MAIL_FROM_NAME}
-      # Příjemce formuláře se čte z Directusu (místo vybrané v bloku formuláře); CONTACT_EMAIL_TO je záloha
-      DIRECTUS_INTERNAL_URL: http://${PROJECT_SLUG}_directus:8055
-      DIRECTUS_READ_TOKEN: ${DIRECTUS_READ_TOKEN:?Nastavte DIRECTUS_READ_TOKEN v .env}
-      CONTACT_EMAIL_TO: ${CONTACT_EMAIL_TO}
-    healthcheck:
-      test:
-        - CMD
-        - python
-        - -c
-        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=4)
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 20s
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-    # Caddy (/api), Directus a odchozí spojení (Brevo, Sentry) přes edge; most k DB a Redisu přes data
-    networks:
-      - edge
-      - data
-  # <<< backend
 
   directus:
     image: ${IMAGE_REGISTRY:-local}/${PROJECT_SLUG}-directus:${IMAGE_TAG:-dev}
@@ -160,9 +110,6 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${PROJECT_SLUG}
       # Jen pro postgres/init (první start)
-      # >>> backend
-      APP_DB_PASSWORD: ${APP_DB_PASSWORD}
-      # <<< backend
       DIRECTUS_DB_PASSWORD: ${DIRECTUS_DB_PASSWORD}
     volumes:
       # PostgreSQL 18: volume na /var/lib/postgresql (data v podadresáři podle major verze)
@@ -181,22 +128,6 @@ services:
     networks:
       - data
       - default
-  # >>> backend
-
-  redis:
-    image: redis:8.12.0-alpine
-    container_name: ${PROJECT_SLUG}_redis
-    # Jen rate limiting (klíče s TTL 60 s) – bez persistence, paměť napevno
-    command: ["redis-server", "--maxmemory", "32mb", "--maxmemory-policy", "volatile-ttl", "--save", "", "--appendonly", "no"]
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
-    # Bez ports, jen privátní síť
-    networks:
-      - data
-  # <<< backend
 
   # Zálohy DB a médií do Cloudflare R2 (crond v kontejneru, backup/crontab)
   backup:

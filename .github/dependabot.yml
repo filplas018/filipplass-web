@@ -6,22 +6,6 @@
 version: 2
 
 updates:
-  # >>> backend
-  # Backend – backend/pyproject.toml a backend/uv.lock
-  - package-ecosystem: uv
-    directory: /backend
-    # Jen uv.lock – PR, které jen zvedají minimální verzi v pyproject.toml, nemají typ aktualizace
-    # a automaticky by se nezmergovaly
-    versioning-strategy: lockfile-only
-    schedule:
-      interval: monthly
-      time: "06:00"
-      timezone: Europe/Prague
-    groups:
-      backend:
-        update-types: [minor, patch]
-    open-pull-requests-limit: 5
-  # <<< backend
 
   # Frontend – frontend/package.json a package-lock.json
   - package-ecosystem: npm
@@ -70,9 +54,6 @@ updates:
   # Základní image v Dockerfile (python, node, uv, directus, postgres pro backup)
   - package-ecosystem: docker
     directories:
-      # >>> backend
-      - /backend
-      # <<< backend
       - /frontend
       - /cms
       - /backup
@@ -87,11 +68,6 @@ updates:
       # Node – nová hlavní verze se mění vědomě (i v CI, setup-node)
       - dependency-name: node
         update-types: ["version-update:semver-major"]
-      # >>> backend
-      # Python 3.13 → 3.14 je pro Dependabot „minor“, ale mění interpret a binární balíčky
-      - dependency-name: python
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
-      # <<< backend
       # Directus 12 – až ho podporuje directus-sync (diff schématu kontroluje verzi Directusu)
       - dependency-name: directus/directus
         update-types: ["version-update:semver-major"]
@@ -112,10 +88,6 @@ updates:
     ignore:
       - dependency-name: postgres
         update-types: ["version-update:semver-major"]
-      # >>> backend
-      - dependency-name: redis
-        update-types: ["version-update:semver-major"]
-      # <<< backend
 
   # Akce v GitHub Actions
   - package-ecosystem: github-actions

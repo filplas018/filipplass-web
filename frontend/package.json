@@ -1,5 +1,5 @@
 {
-  "name": "launchpad-frontend",
+  "name": "filipplass-frontend",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -14,7 +14,6 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run --coverage",
     "test:watch": "vitest",
-    "types:api": "openapi-typescript ../backend/openapi.json --output src/generated/api.ts",
     "types:cms": "node scripts/generate-cms-types.mjs",
     "e2e": "playwright test --config e2e/playwright.config.ts"
   },
@@ -45,7 +44,6 @@
     "eslint": "9.39.5",
     "eslint-config-next": "16.4.6",
     "jsdom": "31.0.1",
-    "openapi-typescript": "7.13.0",
     "tailwindcss": "4.3.5",
     "typescript": "5.9.3",
     "vitest": "5.1.2"
