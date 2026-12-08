@@ -1,5 +1,6 @@
 import { ArticleCard } from "@/components/ArticleCard";
 import type { ArticleSummary } from "@/lib/directus/articles";
+import { CARD_GRID, cardSpan, isLoneLast } from "@/lib/grid";
 import { revealDelay } from "@/lib/reveal";
 
 type Props = {
@@ -10,13 +11,13 @@ type Props = {
 
 export function ArticleList({ articles, emptyText }: Props) {
   if (articles.length === 0) {
-    return emptyText ? <p className="text-lg text-ink/70">{emptyText}</p> : null;
+    return emptyText ? <p className="text-lg text-muted">{emptyText}</p> : null;
   }
   return (
-    <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <ul className={CARD_GRID}>
       {articles.map((article, index) => (
-        <li key={article.id} data-reveal style={revealDelay(index)}>
-          <ArticleCard article={article} />
+        <li key={article.id} data-reveal style={revealDelay(index)} className={cardSpan(index, articles.length)}>
+          <ArticleCard article={article} wide={isLoneLast(index, articles.length)} />
         </li>
       ))}
     </ul>

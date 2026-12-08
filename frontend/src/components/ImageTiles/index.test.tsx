@@ -22,9 +22,12 @@ describe("ImageTiles", () => {
     [3, ["lg:col-span-2", "lg:col-span-2", "lg:col-span-2"]],
     [4, ["lg:col-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-6"]],
     [5, ["lg:col-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-3", "lg:col-span-3"]],
-  ])("text přes fotku: %i dlaždic – neúplná poslední řada se roztáhne na celou šířku", (count, spans) => {
-    render(<ImageTiles tiles={tiles(count)} variant="overlay" />);
+  ])("%i dlaždic – neúplná poslední řada se roztáhne na celou šířku (text přes fotku i karty)", (count, spans) => {
+    const { unmount } = render(<ImageTiles tiles={tiles(count)} variant="overlay" />);
+    expect(tileSpans()).toEqual(spans);
+    unmount();
 
+    render(<ImageTiles tiles={tiles(count)} variant="cards" />);
     expect(tileSpans()).toEqual(spans);
   });
 
@@ -40,11 +43,5 @@ describe("ImageTiles", () => {
     const images = container.querySelectorAll("img");
     expect(images).toHaveLength(1);
     expect(images[0]).toHaveAttribute("alt", "");
-  });
-
-  it("karty nemají roztahování přes sloupce", () => {
-    render(<ImageTiles tiles={tiles(4)} variant="cards" />);
-
-    expect(tileSpans()).toEqual([undefined, undefined, undefined, undefined]);
   });
 });

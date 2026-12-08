@@ -26,4 +26,14 @@ describe("ArticleList", () => {
     expect(screen.getAllByRole("listitem").map((item) => item.textContent)).toEqual(["Článek 2", "Článek 1"]);
     expect(screen.queryByText("Zatím tu nejsou žádné aktuality.")).not.toBeInTheDocument();
   });
+
+  it("článek, který zbyde sám v poslední řadě, je přes celou šířku s obálkou vedle textu", () => {
+    const withCover = (id: number) => ({ ...article(id), coverUrl: `https://cms.example.cz/assets/${id}` });
+    render(<ArticleList articles={[1, 2, 3, 4].map(withCover)} />);
+
+    const items = screen.getAllByRole("listitem");
+    expect(items[3]).toHaveClass("lg:col-span-6");
+    expect(items[3]?.querySelector("article")).toHaveClass("lg:grid-cols-2");
+    expect(items[0]?.querySelector("article")).not.toHaveClass("lg:grid-cols-2");
+  });
 });
