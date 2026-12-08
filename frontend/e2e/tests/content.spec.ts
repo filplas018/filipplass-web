@@ -23,6 +23,8 @@ test.describe("obsah z Directusu", () => {
       name: "Filip Plass",
       telephone: "+420 773 030 015",
       address: { addressLocality: "Liberec", addressCountry: "CZ" },
+      // IČO z povinných údajů v Nastavení webu
+      identifier: { "@type": "PropertyValue", propertyID: "IČO", value: "17384451" },
     });
   });
 
@@ -55,13 +57,14 @@ test.describe("obsah z Directusu", () => {
     );
   });
 
-  test("kontakt: kontaktní osoba s telefonem a e-mailem", async ({ page }) => {
+  test("kontakt: kontaktní osoba s telefonem a e-mailem a fakturační údaje", async ({ page }) => {
     await page.goto("/kontakt");
 
     const people = page.locator("section", { has: page.getByRole("heading", { level: 2, name: "S kým budete mluvit" }) });
     await expect(people.getByRole("heading", { level: 3, name: "Bc. Filip Plass" })).toBeVisible();
     await expect(people.getByRole("link", { name: /773 030 015/ })).toHaveAttribute("href", "tel:+420773030015");
     await expect(people.getByRole("link", { name: /filipplass@gmail.com/ })).toHaveAttribute("href", "mailto:filipplass@gmail.com");
+    await expect(page.getByRole("main").getByText("IČO: 17384451")).toBeVisible();
   });
 
   test("textová stránka z CMS je na vlastní adrese a odkazuje na ni patička", async ({ page }) => {

@@ -9,8 +9,19 @@ const HQ = "#locations:Filip Plass";
 
 const PHONE = "+420 773 030 015";
 const EMAIL = "filipplass@gmail.com";
+const LINKEDIN = "https://www.linkedin.com/in/filip-plass-5167b0241/";
 
-const LEGAL_TEXT = "Bc. Filip Plass · Liberec";
+// Fakturační a povinné údaje podle ARES (IČO 17384451, živnostenský rejstřík, neplátce DPH)
+const BILLING = {
+  name: "Filip Plass",
+  street: "Rumburských hrdinů 821, Arnultovice",
+  city: "473 01 Nový Bor",
+  ico: "17384451",
+};
+
+const LEGAL_TEXT =
+  `${BILLING.name} · ${BILLING.street}, ${BILLING.city} · IČO: ${BILLING.ico} · Neplátce DPH · ` +
+  "Fyzická osoba zapsaná v živnostenském rejstříku";
 
 // Blok stránky: { collection: "block_…", item: { pole bloku } }
 const block = (collection, item) => ({ collection, item });
@@ -260,7 +271,7 @@ export const collections = {
       slug: "provoz-a-podpora",
       icon: "shield-check",
       summary: "Po předání se postarám o server, zálohy, aktualizace i další rozvoj.",
-      image: "@hero-services",
+      image: "@service-support",
       intro: "Aplikace předáním nekončí. Aby fungovala i za rok, potřebuje aktualizace, zálohy a občas úpravu.",
       content: [
         "## Co zajistím",
@@ -315,10 +326,10 @@ export const collections = {
           button_label: "Více o mně",
           button_url: "/o-mne",
           stats: [
-            { value: "2022", label: "od tohoto roku vyvíjím software profesionálně" },
-            { value: "3", label: "roky jsem učil programování děti a mládež" },
-            { value: "100 %", label: "kódu mých projektů pokrývají automatické testy" },
-            { value: "1", label: "člověk, který o vašem projektu ví všechno" },
+            { value: "4 roky", label: "profesionální praxe ve vývoji softwaru – od CRM a ERP po interní systémy" },
+            { value: "A–Z", label: "návrh, vývoj, nasazení i provoz v jedněch rukou" },
+            { value: "TUL", label: "Bc. z aplikované informatiky, teď navazující studium softwarového inženýrství" },
+            { value: "CZ", label: "weby provozuji na vlastním serveru v Česku s denní zálohou" },
           ],
         }),
         block("block_services", {
@@ -327,30 +338,28 @@ export const collections = {
           text: "Nejčastější oblasti, se kterými pomáhám. Nenajdete tu svou? Nevadí – udělám i cokoli jiného.",
           background: "white",
         }),
-        block("block_text", {
+        block("block_feature_band", {
           eyebrow: "Cokoli na míru",
           title: "Nejsem omezený nabídkou ani technologií",
-          text: [
-            "Jsem programátor, takže vám postavím **jakékoli řešení na míru – na cokoli a pro jakýkoli obor**. " +
-              "Služby výše jsou jen nejčastější příklady, ne hranice toho, co umím.",
-            "",
-            "- webové, desktopové i mobilní aplikace,",
-            "- automatizace, skripty a napojení libovolných systémů a API,",
-            "- zpracování dat, dokumentů a map,",
-            "- software pro zařízení a elektroniku (Raspberry Pi, Arduino),",
-            "- a cokoli dalšího, co vás napadne.",
-            "",
-            "Popište mi, co potřebujete vyřešit – na technologii se neohlížejte, tu vyberu já.",
-          ].join("\n"),
-          layout: "split",
-          background: "surface",
+          text:
+            "Jsem programátor, takže vám postavím jakékoli řešení na míru – na cokoli a pro jakýkoli obor. " +
+            "Služby výše jsou jen nejčastější příklady. Popište mi, co potřebujete vyřešit, technologii vyberu já.",
+          image: "@embedded",
+          points: [
+            { text: "Webové, desktopové i mobilní aplikace" },
+            { text: "Automatizace a skripty, které ušetří rutinu" },
+            { text: "Napojení libovolných systémů a API" },
+            { text: "Zpracování dat, dokumentů a map" },
+            { text: "Software pro zařízení a elektroniku (Raspberry Pi, Arduino)" },
+            { text: "…a cokoli dalšího, co vás napadne" },
+          ],
         }),
         block("block_tiles", {
           eyebrow: "Malé i velké projekty",
           title: "Jednoduchý nástroj i celý systém",
           text: "Rozsah přizpůsobím tomu, co opravdu potřebujete.",
-          variant: "overlay",
-          background: "dark",
+          variant: "cards",
+          background: "white",
           tiles: [
             {
               sort: 1,
@@ -408,16 +417,19 @@ export const collections = {
           size: "page",
           buttons: [{ label: "Napsat zprávu", url: "#formular", variant: "primary" }],
         }),
-        block("block_text", {
+        block("block_image_text", {
           eyebrow: "Co nabízím",
           title: "Řešení na míru místo kompromisů",
           text:
             "Krabicový software často umí moc věcí, které nepotřebujete, a zrovna tu jednu důležitou ne. " +
             "Aplikaci na míru postavím podle toho, jak vaše firma skutečně pracuje – a když se způsob práce " +
             "změní, upravím ji. A nejsem omezený na služby z tohoto přehledu: jako programátor udělám řešení " +
-            "na míru úplně na cokoli.",
-          layout: "split",
+            "na míru úplně na cokoli, od webové aplikace po software pro zařízení a elektroniku.",
+          image: "@custom-workspace",
+          image_position: "right",
           background: "white",
+          button_label: null,
+          button_url: null,
         }),
         block("block_services", { eyebrow: "Přehled", title: "Čemu se věnuji", text: null, background: "white" }),
         block("block_feature_band", {
@@ -430,6 +442,8 @@ export const collections = {
             { text: "Práce po etapách – výsledek vidíte průběžně" },
             { text: "Automatické testy a zálohy jako standard" },
             { text: "Provoz na serveru v České republice" },
+            { text: "Srozumitelné vysvětlení bez technického žargonu" },
+            { text: "Podpora a další rozvoj i po předání" },
           ],
         }),
         block("block_steps", {
@@ -502,8 +516,8 @@ export const collections = {
         block("block_hero", {
           title: "Reference",
           text: "Výběr projektů, na kterých jsem pracoval – od webů pro řemeslníky po interní systém pro celou firmu.",
-          image: null,
-          size: "compact",
+          image: "@project-isgetera",
+          size: "page",
           buttons: [],
         }),
         block("block_image_text", {
@@ -581,24 +595,24 @@ export const collections = {
         block("block_hero", {
           title: "O mně",
           text: "Jsem Filip Plass, softwarový vývojář z Liberce. Stavím aplikace, které firmám šetří čas.",
-          image: null,
-          size: "compact",
+          image: "@hero-about",
+          size: "page",
           buttons: [],
         }),
-        block("block_text", {
+        block("block_image_text", {
           eyebrow: "Kdo jsem",
           title: "Vývojář, který rozumí provozu",
-          text: [
+          text:
             "Software vyvíjím profesionálně od roku 2022 – od firemního CRM a ERP přes webové stránky až po " +
-              "interní aplikace ve výrobní firmě a aplikaci, která z katastru, výškopisu a geologických map sestaví " +
-              "odborný posudek. Nejvíc mě baví najít místo, kde se ve firmě ztrácí čas – v papírech, tabulkách " +
-              "nebo přepisování údajů – a nahradit ho aplikací, která práci udělá za lidi.",
-            "",
-            "Tři roky jsem učil programování děti a mládež, takže umím technické věci vysvětlit srozumitelně " +
-              "i lidem mimo IT.",
-          ].join("\n"),
-          layout: "split",
+            "interní aplikace ve výrobní firmě a aplikaci, která z katastru, výškopisu a geologických map sestaví " +
+            "odborný posudek. Nejvíc mě baví najít místo, kde se ve firmě ztrácí čas, a nahradit ho aplikací, " +
+            "která práci udělá za lidi. Tři roky jsem učil programování děti a mládež, takže umím technické věci " +
+            "vysvětlit srozumitelně i lidem mimo IT.",
+          image: "@about-desk",
+          image_position: "left",
           background: "white",
+          button_label: "Profil na LinkedInu",
+          button_url: LINKEDIN,
         }),
         block("block_text", {
           eyebrow: "Praxe",
@@ -661,19 +675,46 @@ export const collections = {
         block("block_hero", {
           title: "Kontakt",
           text: "Napište mi nebo zavolejte – rád proberu, s čím potřebujete pomoct.",
-          image: null,
-          size: "compact",
+          image: "@hero-contact",
+          size: "page",
           buttons: [],
         }),
         block("block_contacts", {
           eyebrow: null,
           title: "S kým budete mluvit",
           text: null,
-          background: "surface",
+          background: "white",
           // Bez fotky – siluetu nahradí fotka nahraná v bloku
           contacts: [
             { sort: 1, name: "Bc. Filip Plass", position: "Softwarový vývojář", phone: PHONE, email: EMAIL, silhouette: "male" },
           ],
+        }),
+        block("block_text", {
+          eyebrow: "Fakturace",
+          title: "Fakturační údaje",
+          text: [
+            `**${BILLING.name}**  `,
+            `${BILLING.street}  `,
+            BILLING.city,
+            "",
+            `IČO: ${BILLING.ico}  `,
+            "Neplátce DPH  ",
+            "Fyzická osoba zapsaná v živnostenském rejstříku",
+          ].join("\n"),
+          layout: "split",
+          background: "surface",
+        }),
+        block("block_image_text", {
+          eyebrow: "Liberec",
+          title: "Z Liberce pro celou republiku",
+          text:
+            "Pracuji z Liberce pod Ještědem. Spolupráci i schůzky zvládneme online odkudkoli, osobně se rád " +
+            "potkám v Liberci a okolí.",
+          image: "@location-liberec",
+          image_position: "right",
+          background: "white",
+          button_label: "Najdete mě i na LinkedInu",
+          button_url: LINKEDIN,
         }),
         block("block_form", {
           location: HQ,
@@ -716,7 +757,8 @@ export const collections = {
           layout: "stacked",
           background: "white",
           text: [
-            `Správcem osobních údajů je **Bc. Filip Plass**, Liberec (e-mail [${EMAIL}](mailto:${EMAIL})).`,
+            `Správcem osobních údajů je **${BILLING.name}**, IČO ${BILLING.ico}, se sídlem ${BILLING.street}, ` +
+              `${BILLING.city} (e-mail [${EMAIL}](mailto:${EMAIL})).`,
             "",
             "## Jaké údaje zpracovávám a proč",
             "",
@@ -769,7 +811,8 @@ export const collections = {
     { sort: 7, menu: "footer", visible: true, label: "O mně", page: "#pages:/o-mne", url: null },
     { sort: 8, menu: "footer", visible: true, label: "Blog", page: "#pages:/blog", url: null },
     { sort: 9, menu: "footer", visible: true, label: "Kontakt", page: "#pages:/kontakt", url: null },
-    { sort: 10, menu: "footer", visible: true, label: "Ochrana osobních údajů", page: "#pages:/ochrana-osobnich-udaju", url: null },
+    { sort: 10, menu: "footer", visible: true, label: "LinkedIn", page: null, url: LINKEDIN },
+    { sort: 11, menu: "footer", visible: true, label: "Ochrana osobních údajů", page: "#pages:/ochrana-osobnich-udaju", url: null },
   ],
 
   articles: [

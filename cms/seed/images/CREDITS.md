@@ -18,3 +18,10 @@ Fotky z fotobanky Unsplash – licence povoluje bezplatné komerční použití 
 | `project-vrttech` | Jesse Barker | https://unsplash.com/photos/drilling-rig-operating-at-night-with-lights-on-NlylPQr8yq8 | [Unsplash License](https://unsplash.com/license) |
 | `project-isgetera` | Etienne Girardet | https://unsplash.com/photos/a-map-of-the-area-of-a-mountain-PtpRmtsh6A0 | [Unsplash License](https://unsplash.com/license) |
 | `service-gis` | Gabriel Herter | https://unsplash.com/photos/an-aerial-view-of-a-road-in-the-middle-of-a-field-GdXVI0_nBR8 | [Unsplash License](https://unsplash.com/license) |
+| `embedded` | Jainath Ponnala | https://unsplash.com/photos/a-close-up-of-a-raspberry-board-on-a-table-jvHymbpto1E | [Unsplash License](https://unsplash.com/license) |
+| `about-desk` | Fernando Hernandez | https://unsplash.com/photos/black-flat-screen-tv-turned-off-lVuV7AcfOrY | [Unsplash License](https://unsplash.com/license) |
+| `location-liberec` | Lukáš Vaňátko | https://unsplash.com/photos/a-view-of-a-mountain-with-clouds-in-the-sky-BPIPA_-vgRU | [Unsplash License](https://unsplash.com/license) |
+| `hero-about` | Artur Shamsutdinov | https://unsplash.com/photos/text-Gll-v69L8iA | [Unsplash License](https://unsplash.com/license) |
+| `hero-contact` | Lukáš Vaňátko | https://unsplash.com/photos/trees-and-mountains-CkOl4yEYwEs | [Unsplash License](https://unsplash.com/license) |
+| `custom-workspace` | Daniil Komov | https://unsplash.com/photos/laptop-notebook-phone-and-mug-on-desk-5qk-I8wqBgs | [Unsplash License](https://unsplash.com/license) |
+| `service-support` | Lauren Mancke | https://unsplash.com/photos/turned-off-macbook-pro-beside-white-ceramic-mug-filled-with-coffee-aOC7TSLb1o8 (výřez) | [Unsplash License](https://unsplash.com/license) |
