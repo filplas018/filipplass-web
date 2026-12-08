@@ -78,6 +78,10 @@
           "value": "building-2"
         },
         {
+          "text": "Mapa",
+          "value": "map"
+        },
+        {
           "text": "Doprava",
           "value": "truck"
         },

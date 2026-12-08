@@ -5,22 +5,22 @@
      v layout.tsx (proměnná na <html>) a sem `var(--font-…)` na začátek seznamu. */
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
-  /* Barva webu – výchozí škála Tailwind sky, nový web ji nahradí svou (stačí změnit tady).
+  /* Barva webu – škála Tailwind teal.
      Komponenty používají: brand-500 = výplň tlačítek a akcentů (text na ní on-brand), brand-400 = hover,
      brand-700 = odkazy a nadtitulky na světlém pozadí, brand-500 = akcent v tmavých sekcích.
-     Kontrast (WCAG AA ≥ 4.5:1): on-brand na brand-500 6.7:1, brand-700 na bílé 5.8:1, brand-500 na ink-soft 5.5:1.
+     Kontrast (WCAG AA ≥ 4.5:1): on-brand na brand-500 7.6:1, brand-700 na bílé 5.4:1, brand-500 na ink-soft 6.2:1.
      U tmavé barvy webu nastavte on-brand na bílou a ověřte kontrast brand-500 v tmavých sekcích. */
-  --color-brand-50: oklch(97.7% 0.013 236.62);
-  --color-brand-100: oklch(95.1% 0.026 236.824);
-  --color-brand-200: oklch(90.1% 0.058 230.902);
-  --color-brand-300: oklch(82.8% 0.111 230.318);
-  --color-brand-400: oklch(74.6% 0.16 232.661);
-  --color-brand-500: oklch(68.5% 0.169 237.323);
-  --color-brand-600: oklch(58.8% 0.158 241.966);
-  --color-brand-700: oklch(50% 0.134 242.749);
-  --color-brand-800: oklch(44.3% 0.11 240.79);
-  --color-brand-900: oklch(39.1% 0.09 240.876);
-  --color-brand-950: oklch(29.3% 0.066 243.157);
+  --color-brand-50: oklch(98.4% 0.014 180.72);
+  --color-brand-100: oklch(95.3% 0.051 180.801);
+  --color-brand-200: oklch(91% 0.096 180.426);
+  --color-brand-300: oklch(85.5% 0.138 181.071);
+  --color-brand-400: oklch(77.7% 0.152 181.912);
+  --color-brand-500: oklch(70.4% 0.14 182.503);
+  --color-brand-600: oklch(60% 0.118 184.704);
+  --color-brand-700: oklch(51.1% 0.096 186.391);
+  --color-brand-800: oklch(43.7% 0.078 188.216);
+  --color-brand-900: oklch(38.6% 0.063 188.416);
+  --color-brand-950: oklch(27.7% 0.046 192.524);
   /* Text na výplni brand-500 (tlačítka, pruh Výzva) */
   --color-on-brand: #141414;
 

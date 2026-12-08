@@ -6,7 +6,7 @@ import { adminToken, CMS_URL, dismissCookieBanner } from "../env";
 // Stav 429 a směrování na e-mail provozovny pokrývají unit testy.
 // Odpověď 200 = Mailpit zprávu přijal (bez toho route frontendu vrátí chybu).
 
-// ID provozovny vybrané v bloku Formulář na dané stránce (seed: obě stránky → Kancelář Praha)
+// ID provozovny vybrané v bloku Formulář na dané stránce (seed: obě stránky → Filip Plass)
 async function locationId(cms: APIRequestContext, name: string): Promise<number> {
   const response = await cms.get(`/items/locations?filter[name][_eq]=${encodeURIComponent(name)}&fields=id`);
   const { data } = (await response.json()) as { data: { id: number }[] };
@@ -57,7 +57,7 @@ test.describe("formuláře", () => {
         ignoreHTTPSErrors: true,
         extraHTTPHeaders: { Authorization: `Bearer ${adminToken()}` },
       });
-      const hq = await locationId(cms, "Kancelář Praha");
+      const hq = await locationId(cms, "Filip Plass");
       await cms.dispose();
       await openForm(page, path);
       await fillForm(page);
