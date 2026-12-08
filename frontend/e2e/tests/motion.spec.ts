@@ -24,7 +24,7 @@ test.describe("pohyb při scrollu", () => {
     await page.getByRole("main").getByRole("link", { name: "Napsat zprávu" }).first().click();
 
     await expect(inquiry).toBeInViewport();
-    await expect(inquiry.getByRole("heading", { name: "Napište nám" })).toBeInViewport();
+    await expect(inquiry.getByRole("heading", { name: "Napište mi" })).toBeInViewport();
   });
 
   test("s „omezit pohyb“ v systému se nic neskrývá ani neanimuje", async ({ page }) => {

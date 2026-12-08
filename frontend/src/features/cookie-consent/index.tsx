@@ -30,7 +30,7 @@ const CATEGORIES = [
 
 // Přijmout i Odmítnout mají stejnou podobu – volba nesmí být k souhlasu postrkovaná (ÚOOÚ, EDPB)
 const choiceClass =
-  "rounded-full border border-ink bg-ink px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-ink-soft";
+  "rounded-full border border-line-strong bg-elevated px-5 py-2.5 text-sm font-medium text-fg transition-colors hover:border-white/30 hover:bg-white/[0.08]";
 
 export function CookieConsent({ gtmId, privacyPage }: Props) {
   const consent = useCookieConsent(gtmId);
@@ -42,19 +42,19 @@ export function CookieConsent({ gtmId, privacyPage }: Props) {
     <section
       role="dialog"
       aria-labelledby="cookie-consent-title"
-      className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-2xl border-t-4 border-brand-500 bg-white p-6 text-ink shadow-2xl"
+      className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-2xl rounded-3xl border border-line-strong bg-raised/95 p-6 text-fg shadow-2xl shadow-black/40 backdrop-blur-xl sm:p-7"
     >
       <h2 id="cookie-consent-title" className="text-lg font-semibold">
         Cookies a soukromí
       </h2>
-      <p className="mt-2 text-sm text-ink/70">
+      <p className="mt-2 text-sm leading-relaxed text-muted">
         Statistiky návštěvnosti a reklamní nástroje Google spustíme jen s vaším souhlasem. Bez něj web funguje stejně.
         Volbu můžete kdykoliv změnit nebo odvolat přes Nastavení cookies v patičce.
         {privacyPage && (
           <>
             {" "}
             Podrobnosti v dokumentu{" "}
-            <Link href={privacyPage.permalink} className="underline underline-offset-4 hover:text-ink">
+            <Link href={privacyPage.permalink} className="underline underline-offset-4 transition-colors hover:text-fg">
               {privacyPage.title}
             </Link>
             .
@@ -75,7 +75,7 @@ export function CookieConsent({ gtmId, privacyPage }: Props) {
               />
               <span>
                 <span className="block font-medium">{category.label}</span>
-                <span className="block text-sm text-ink/70">{category.description}</span>
+                <span className="block text-sm text-muted">{category.description}</span>
               </span>
             </label>
           ))}
@@ -92,7 +92,7 @@ export function CookieConsent({ gtmId, privacyPage }: Props) {
         {consent.showDetails ? (
           <button
             type="button"
-            className="rounded-full border border-ink/20 px-5 py-2.5 text-sm font-medium transition-colors hover:border-ink"
+            className="rounded-full border border-line px-5 py-2.5 text-sm font-medium transition-colors hover:border-line-strong"
             onClick={consent.saveDraft}
           >
             Uložit volbu

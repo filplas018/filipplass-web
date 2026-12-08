@@ -9,10 +9,10 @@ test.describe("obsah z Directusu", () => {
     await page.goto("/");
 
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.getByRole("link", { name: /Konzultace/ }).first()).toHaveAttribute("href", "/sluzby/konzultace");
-    await expect(page.getByRole("heading", { level: 3, name: "Veřejná správa" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Aplikace na míru/ }).first()).toHaveAttribute("href", "/sluzby/aplikace-na-miru");
+    await expect(page.getByRole("heading", { level: 3, name: "Velké projekty" })).toBeVisible();
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", BASE_URL);
-    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "Launchpad");
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "Filip Plass");
     // Výchozí obrázek pro sdílení z Nastavení webu
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/assets\//);
     // Strukturovaná data o firmě z Nastavení webu a první provozovny
@@ -20,17 +20,18 @@ test.describe("obsah z Directusu", () => {
     expect(business).toMatchObject({
       "@type": "LocalBusiness",
       "@id": `${BASE_URL}/#firma`,
-      name: "Launchpad",
-      telephone: "+420 123 456 789",
-      address: { streetAddress: "Ukázková 1", postalCode: "110 00", addressLocality: "Praha 1" },
-      vatID: "CZ12345678",
+      name: "Filip Plass",
+      telephone: "+420 773 030 015",
+      address: { addressLocality: "Liberec", addressCountry: "CZ" },
+      // IČO z povinných údajů v Nastavení webu
+      identifier: { "@type": "PropertyValue", propertyID: "IČO", value: "17384451" },
     });
   });
 
   test("hlavička: logo z CMS a odkaz na aktuální stránku", async ({ page }) => {
     await page.goto("/kontakt");
 
-    await expect(page.getByRole("banner").getByRole("img", { name: "Launchpad" })).toBeVisible();
+    await expect(page.getByRole("banner").getByRole("img", { name: "Filip Plass" })).toBeVisible();
     await expect(page.getByRole("navigation", { name: "Hlavní navigace" }).getByRole("link", { name: "Kontakt" })).toHaveAttribute(
       "aria-current",
       "page",
@@ -39,40 +40,31 @@ test.describe("obsah z Directusu", () => {
 
   test("služby: přehled vede na stránku služby s obsahem z Markdownu a seznamem bodů", async ({ page }) => {
     await page.goto("/sluzby");
-    await page.getByRole("main").getByRole("link", { name: /Realizace/ }).first().click();
+    await page.getByRole("main").getByRole("link", { name: /Automatizace/ }).first().click();
 
-    await expect(page).toHaveURL("/sluzby/realizace");
-    await expect(page.getByRole("heading", { level: 1, name: "Realizace" })).toBeVisible();
-    await expect(page.getByRole("heading", { level: 2, name: "Bez překvapení" })).toBeVisible();
+    await expect(page).toHaveURL("/sluzby/automatizace");
+    await expect(page.getByRole("heading", { level: 1, name: "Automatizace" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "Co se dá automatizovat" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Co zahrnuje" })).toBeVisible();
 
     // Metadata tak, jak je vidí vyhledávač (přímé načtení, ne klientská navigace)
     await page.reload();
-    await expect(page).toHaveTitle("Realizace | Launchpad");
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${BASE_URL}/sluzby/realizace`);
+    await expect(page).toHaveTitle("Automatizace | Filip Plass");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${BASE_URL}/sluzby/automatizace`);
     // Služba s firmou jako poskytovatelem (firma je v layoutu)
     expect(await jsonLd(page)).toContainEqual(
-      expect.objectContaining({ "@type": "Service", name: "Realizace", provider: { "@id": `${BASE_URL}/#firma` } }),
+      expect.objectContaining({ "@type": "Service", name: "Automatizace", provider: { "@id": `${BASE_URL}/#firma` } }),
     );
   });
 
-  test("kontakt: provozovny s otevírací dobou, výzvou, kontaktní osoby a fakturační údaje", async ({ page }) => {
+  test("kontakt: kontaktní osoba s telefonem a e-mailem a fakturační údaje", async ({ page }) => {
     await page.goto("/kontakt");
 
-    await expect(page.getByRole("heading", { level: 3, name: "Pobočka Brno" })).toBeVisible();
-    await expect(page.getByText("Otevírací doba").first()).toBeVisible();
-    await expect(page.getByRole("main").getByRole("link", { name: /987 654 321/ }).first()).toHaveAttribute(
-      "href",
-      "tel:+420987654321",
-    );
-    await expect(page.getByRole("link", { name: "Napsat zprávu" })).toHaveAttribute("href", "/kontakt#formular");
     const people = page.locator("section", { has: page.getByRole("heading", { level: 2, name: "S kým budete mluvit" }) });
-    await expect(people.getByRole("heading", { level: 3 })).toHaveCount(5);
-    await expect(people.getByRole("link", { name: /jana.svobodova@example.cz/ })).toHaveAttribute(
-      "href",
-      "mailto:jana.svobodova@example.cz",
-    );
-    await expect(page.getByRole("main").getByText("IČ: 12345678")).toBeVisible();
+    await expect(people.getByRole("heading", { level: 3, name: "Bc. Filip Plass" })).toBeVisible();
+    await expect(people.getByRole("link", { name: /773 030 015/ })).toHaveAttribute("href", "tel:+420773030015");
+    await expect(people.getByRole("link", { name: /filipplass@gmail.com/ })).toHaveAttribute("href", "mailto:filipplass@gmail.com");
+    await expect(page.getByRole("main").getByText("IČO: 17384451")).toBeVisible();
   });
 
   test("textová stránka z CMS je na vlastní adrese a odkazuje na ni patička", async ({ page }) => {
@@ -117,7 +109,7 @@ test.describe("obsah z Directusu", () => {
 
     expect(response.status()).toBe(200);
     const body = await response.text();
-    for (const path of ["/sluzby", "/kontakt", "/blog", "/sluzby/konzultace", "/ochrana-osobnich-udaju"]) {
+    for (const path of ["/sluzby", "/reference", "/o-mne", "/kontakt", "/blog", "/sluzby/aplikace-na-miru", "/ochrana-osobnich-udaju"]) {
       expect(body).toContain(`<loc>${BASE_URL}${path}</loc>`);
     }
     expect(body).toContain(`<loc>${BASE_URL}/blog/${seededArticle().slug}</loc>`);

@@ -13,7 +13,10 @@ Přebírají její konvence: vlastní síť projektu `<slug>_edge`, ke které se
 `/tmp/forpsi-deploy.lock`, limity paměti kontejnerů a zálohy do Cloudflare R2 hlídané z GitHub
 Actions.
 
-Ukázkový obsah patří vymyšlené firmě Launchpad (úvod, služby, kontakt, blog, ochrana osobních údajů).
+Výchozí obsah (`cms/seed/content.mjs`): úvod, služby (aplikace na míru, digitalizace, automatizace, weby,
+integrace, mapy a geodata, provoz), reference (VRT-TECH, generátor hydrogeologických posudků, JAVIM,
+Truhlářství Coufal), o mně, kontakt, blog a ochrana osobních údajů. Nahraje se při prvním nasazení do
+prázdného CMS, potom se mění už jen v administraci.
 
 ---
 

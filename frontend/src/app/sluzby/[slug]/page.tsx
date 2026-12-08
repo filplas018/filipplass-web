@@ -63,7 +63,7 @@ export default async function ServicePage({ params }: PageProps<"/sluzby/[slug]"
         text={service.intro || service.summary}
         imageUrl={service.image}
         eyebrow={
-          <Link href="/sluzby" className="hover:text-white">
+          <Link href="/sluzby" className="transition-colors hover:text-fg">
             ← Všechny služby
           </Link>
         }
@@ -77,13 +77,14 @@ export default async function ServicePage({ params }: PageProps<"/sluzby/[slug]"
 
       <section className="py-24 md:py-32">
         <Container className="grid gap-16 lg:grid-cols-[1fr_24rem] lg:gap-24">
-          <div data-reveal className="text-lg">
+          {/* lg:pt-8 = vnitřní odsazení karty vedle: první nadpis textu sedí na lince s nadpisem karty */}
+          <div data-reveal className={`text-lg text-muted ${service.highlights?.length ? "lg:pt-8" : ""}`}>
             {service.content && <Markdown content={service.content} />}
           </div>
           {service.highlights && service.highlights.length > 0 && (
-            <aside data-reveal className="self-start border-t-4 border-brand-500 bg-surface p-8">
+            <aside data-reveal className="self-start rounded-3xl border border-line bg-raised/60 p-8 lg:sticky lg:top-28">
               {settings.service_highlights_title && (
-                <h2 className="text-xl font-semibold">{settings.service_highlights_title}</h2>
+                <h2 className="font-mono text-xs font-medium tracking-[0.18em] text-brand-400 uppercase">{settings.service_highlights_title}</h2>
               )}
               <div className="mt-6">
                 <BulletList items={service.highlights.map((item) => item.text)} />
@@ -94,7 +95,7 @@ export default async function ServicePage({ params }: PageProps<"/sluzby/[slug]"
       </section>
 
       {otherServices.length > 0 && (
-        <section className="bg-white pb-24 md:pb-32">
+        <section className="pb-24 md:pb-32">
           <Container>
             <SectionHeading eyebrow={settings.service_other_eyebrow} title={settings.service_other_title} />
             <div className="mt-12">

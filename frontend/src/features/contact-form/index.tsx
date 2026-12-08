@@ -27,7 +27,7 @@ const CONTACT_FIELDS: FieldConfig[] = [
 ];
 
 const inputClass =
-  "mt-2 block w-full border-0 bg-surface px-4 py-3.5 text-ink ring-1 ring-transparent transition placeholder:text-ink/40 focus:bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none aria-invalid:ring-red-600";
+  "mt-2 block w-full rounded-xl border border-line bg-elevated/60 px-4 py-3.5 text-fg transition placeholder:text-muted/60 focus:border-brand-400/60 focus:bg-elevated focus:ring-2 focus:ring-brand-500/25 focus:outline-none aria-invalid:border-red-400/70";
 
 type Props = {
   /** Provozovna z CMS, na jejíž e-mail server zprávu doručí; null = záložní adresa (CONTACT_EMAIL_TO). */
@@ -62,7 +62,7 @@ export function ContactForm({ locationId, privacyPage, turnstileSiteKey = null }
     const error = errors[name];
     return (
       error && (
-        <p id={`${formId}-${name}-error`} className="mt-1.5 text-sm text-red-700">
+        <p id={`${formId}-${name}-error`} className="mt-1.5 text-sm text-red-300">
           {error}
         </p>
       )
@@ -76,7 +76,7 @@ export function ContactForm({ locationId, privacyPage, turnstileSiteKey = null }
         <div className="grid gap-6">
           {CONTACT_FIELDS.map((field) => (
             <div key={field.name}>
-              <label htmlFor={`${formId}-${field.name}`} className="block text-sm font-semibold">
+              <label htmlFor={`${formId}-${field.name}`} className="block text-sm font-medium text-fg">
                 {field.label}
               </label>
               <input
@@ -90,7 +90,7 @@ export function ContactForm({ locationId, privacyPage, turnstileSiteKey = null }
           ))}
         </div>
         <div className="flex flex-col">
-          <label htmlFor={`${formId}-message`} className="block text-sm font-semibold">
+          <label htmlFor={`${formId}-message`} className="block text-sm font-medium text-fg">
             Zpráva
           </label>
           <textarea
@@ -125,14 +125,14 @@ export function ContactForm({ locationId, privacyPage, turnstileSiteKey = null }
         <button
           type="submit"
           disabled={sending}
-          className="rounded-full bg-brand-500 px-8 py-3.5 font-medium text-on-brand transition-colors hover:bg-brand-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 disabled:opacity-60"
+          className="rounded-full bg-brand-500 px-7 py-3.5 font-medium text-on-brand transition-colors hover:bg-brand-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400 disabled:opacity-60"
         >
           {sending ? "Odesílám…" : "Odeslat zprávu"}
         </button>
         {privacyPage && (
-          <p className="max-w-sm text-sm text-ink/60">
+          <p className="min-w-60 flex-1 text-sm text-muted">
             Odesláním zprávy berete na vědomí{" "}
-            <Link href={privacyPage.permalink} className="underline underline-offset-4 hover:text-ink">
+            <Link href={privacyPage.permalink} className="underline underline-offset-4 transition-colors hover:text-fg">
               zpracování osobních údajů
             </Link>
             .
@@ -143,7 +143,7 @@ export function ContactForm({ locationId, privacyPage, turnstileSiteKey = null }
       {message && (
         <p
           role={message.tone === "error" ? "alert" : "status"}
-          className={`mt-6 font-medium ${message.tone === "error" ? "text-red-700" : "text-green-800"}`}
+          className={`mt-6 font-medium ${message.tone === "error" ? "text-red-300" : "text-brand-300"}`}
         >
           {message.text}
         </p>

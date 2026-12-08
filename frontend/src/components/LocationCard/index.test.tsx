@@ -63,7 +63,7 @@ describe("LocationCard", () => {
 
   it("vlastní nadpis nahradí název provozovny a pod údaje vloží obsah karty", () => {
     render(
-      <LocationCard location={SHOP} tone="dark" title="Kde nás najdete">
+      <LocationCard location={SHOP} title="Kde nás najdete">
         <button type="button">Napsat pobočce</button>
       </LocationCard>,
     );

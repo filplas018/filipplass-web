@@ -22,18 +22,18 @@ export async function InquirySection({ anchor, eyebrow, title, text, location, p
   // Veřejný klíč Turnstile je runtime proměnná (stejný image pro všechna prostředí)
   const { TURNSTILE_SITE_KEY } = await getRuntimeEnv();
   return (
-    <section id={anchor || INQUIRY_ANCHOR} className="bg-surface py-24 md:py-32">
+    <section id={anchor || INQUIRY_ANCHOR} className="border-y border-line bg-raised/40 py-24 md:py-32">
       <Container>
         <SectionHeading eyebrow={eyebrow} title={title} text={text} align="center" />
-        <div className="mt-14 grid gap-8 lg:grid-cols-[1fr_22rem]">
-          <div data-reveal className="bg-white p-6 sm:p-10">
+        <div className={`mt-14 grid gap-5 ${location ? "lg:grid-cols-[1fr_22rem]" : ""}`}>
+          <div data-reveal className="rounded-3xl border border-line bg-canvas/60 p-6 sm:p-8">
             <ContactForm
               locationId={location?.id ?? null}
               privacyPage={privacyPage}
               turnstileSiteKey={TURNSTILE_SITE_KEY ?? null}
             />
           </div>
-          {location && <LocationCard location={location} title="Nebo se ozvěte přímo" tone="dark" />}
+          {location && <LocationCard location={location} title="Nebo se ozvěte přímo" />}
         </div>
       </Container>
     </section>

@@ -804,7 +804,7 @@ export interface Service {
 	title: string;
 	/** @description Např. konzultace → /sluzby/konzultace @required */
 	slug: string;
-	icon?: 'lightbulb' | 'briefcase' | `messages-square` | `pen-tool` | 'code' | 'wrench' | 'settings' | 'headset' | `trending-up` | 'users' | `shield-check` | 'rocket' | 'megaphone' | `calendar-check` | 'house' | `building-2` | 'truck' | 'handshake' | `graduation-cap` | 'sparkles' | null;
+	icon?: 'lightbulb' | 'briefcase' | `messages-square` | `pen-tool` | 'code' | 'wrench' | 'settings' | 'headset' | `trending-up` | 'users' | `shield-check` | 'rocket' | 'megaphone' | `calendar-check` | 'house' | `building-2` | 'map' | 'truck' | 'handshake' | `graduation-cap` | 'sparkles' | null;
 	/** @description Text na kartě služby (2–3 věty) @required */
 	summary: string;
 	image?: DirectusFile | string | null;

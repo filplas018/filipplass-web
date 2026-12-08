@@ -18,10 +18,11 @@ type Props = {
 
 const TITLE_ID = "promo-banner-title";
 
-// Motiv z CMS: pozadí panelu, barva textu a tlačítka (kontrast viz globals.css)
+// Motiv z CMS na tmavém webu: „Světlý“ = vyvýšený panel, „Tmavý“ = nejtmavší panel, „Barva webu“ =
+// výplň brand-500 s tmavým textem a tmavým tlačítkem (kontrast viz globals.css)
 const THEMES = {
-  light: { panel: "bg-white text-ink", text: "text-ink/80", button: "primary" },
-  dark: { panel: "bg-ink text-white", text: "prose-on-dark text-white/80", button: "primary" },
+  light: { panel: "border border-line-strong bg-elevated text-fg", text: "text-muted", button: "primary" },
+  dark: { panel: "border border-line bg-deep text-fg", text: "text-muted", button: "primary" },
   brand: { panel: "bg-brand-500 text-on-brand", text: "prose-on-brand", button: "dark" },
 } as const;
 
@@ -48,7 +49,7 @@ export function PromoBanner({ banner, waitForConsent }: Props) {
       aria-labelledby={TITLE_ID}
       // Kolečko myši uvnitř banneru posouvá jeho obsah, ne stránku (Lenis)
       data-lenis-prevent
-      className={`promo-banner m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto border-0 bg-transparent p-0 shadow-2xl ${WIDTHS[banner.layout]}`}
+      className={`promo-banner m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto rounded-3xl border-0 bg-transparent p-0 shadow-2xl shadow-black/50 ${WIDTHS[banner.layout]}`}
       onCancel={(event) => {
         // Esc: zavře se přes dismiss(), aby si to prohlížeč zapamatoval a doběhla animace
         event.preventDefault();
@@ -61,11 +62,11 @@ export function PromoBanner({ banner, waitForConsent }: Props) {
         }
       }}
     >
-      <div className={`relative ${theme.panel} ${banner.layout === "split" && image ? "grid md:grid-cols-2" : ""}`}>
+      <div className={`relative overflow-hidden rounded-3xl ${theme.panel} ${banner.layout === "split" && image ? "grid md:grid-cols-2" : ""}`}>
         <button
           type="button"
           aria-label="Zavřít"
-          className="absolute top-3 right-3 z-10 rounded-full bg-ink/70 p-2 text-white transition-colors hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+          className="absolute top-3 right-3 z-10 rounded-full bg-deep/70 p-2 text-fg backdrop-blur transition-colors hover:bg-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400"
           onClick={dismiss}
         >
           <X aria-hidden="true" className="size-5" />

@@ -64,17 +64,19 @@ describe("ContactCards", () => {
   });
 
   it("řada je široká na vyrovnaný počet karet: 5 osob → 3 + 2 (lg i xl)", () => {
-    render(<ContactCards contacts={[1, 2, 3, 4, 5].map((id) => contact(id))} />);
+    render(<ContactCards contacts={[1, 2, 3, 4, 5].map((id) => contact(id, { phone: id === 1 ? "123 456 789" : null }))} />);
 
-    const list = screen.getByRole("list");
-    expect(list.style.getPropertyValue("--contacts-row-lg")).toBe("54rem");
-    expect(list.style.getPropertyValue("--contacts-row-xl")).toBe("54rem");
+    const list = screen.getAllByRole("list")[0]!;
+    expect(list.style.getPropertyValue("--contacts-row-lg")).toBe("56.5rem");
+    expect(list.style.getPropertyValue("--contacts-row-xl")).toBe("56.5rem");
   });
 
-  it("na tmavém pozadí tmavé karty", () => {
-    render(<ContactCards contacts={[contact(1, { phone: "123 456 789", position: "Mistr" })]} tone="dark" />);
+  it("jediná osoba: karta bez omezení šířky řady, s telefonem i e-mailem", () => {
+    render(<ContactCards contacts={[contact(1, { phone: "+420 773 030 015", email: "a@example.cz" })]} />);
 
-    expect(screen.getByRole("heading", { name: "Osoba 1" }).closest("li")).toHaveClass("bg-ink-soft");
-    expect(screen.getByRole("link", { name: /123 456 789/ })).toHaveClass("text-white");
+    const list = screen.getAllByRole("list")[0];
+    expect(list?.style.getPropertyValue("--contacts-row-lg")).toBe("");
+    expect(screen.getByRole("link", { name: /773 030 015/ })).toHaveAttribute("href", "tel:+420773030015");
+    expect(screen.getByRole("link", { name: /a@example.cz/ })).toHaveAttribute("href", "mailto:a@example.cz");
   });
 });

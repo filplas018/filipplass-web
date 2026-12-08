@@ -1,75 +1,115 @@
 @import "tailwindcss";
 
 @theme {
-  /* Systémové písmo – žádný soubor ani požadavek na cizí doménu. Vlastní font: next/font/local
-     v layout.tsx (proměnná na <html>) a sem `var(--font-…)` na začátek seznamu. */
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Písmo Geist a Geist Mono (OFL, soubory v app/fonts, načítá next/font/local v layout.tsx – žádný
+     požadavek na cizí doménu). Mono jen na drobné technické popisky (nadtitulky, čísla kroků, data). */
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  /* Barva webu – výchozí škála Tailwind sky, nový web ji nahradí svou (stačí změnit tady).
-     Komponenty používají: brand-500 = výplň tlačítek a akcentů (text na ní on-brand), brand-400 = hover,
-     brand-700 = odkazy a nadtitulky na světlém pozadí, brand-500 = akcent v tmavých sekcích.
-     Kontrast (WCAG AA ≥ 4.5:1): on-brand na brand-500 6.7:1, brand-700 na bílé 5.8:1, brand-500 na ink-soft 5.5:1.
-     U tmavé barvy webu nastavte on-brand na bílou a ověřte kontrast brand-500 v tmavých sekcích. */
-  --color-brand-50: oklch(97.7% 0.013 236.62);
-  --color-brand-100: oklch(95.1% 0.026 236.824);
-  --color-brand-200: oklch(90.1% 0.058 230.902);
-  --color-brand-300: oklch(82.8% 0.111 230.318);
-  --color-brand-400: oklch(74.6% 0.16 232.661);
-  --color-brand-500: oklch(68.5% 0.169 237.323);
-  --color-brand-600: oklch(58.8% 0.158 241.966);
-  --color-brand-700: oklch(50% 0.134 242.749);
-  --color-brand-800: oklch(44.3% 0.11 240.79);
-  --color-brand-900: oklch(39.1% 0.09 240.876);
-  --color-brand-950: oklch(29.3% 0.066 243.157);
-  /* Text na výplni brand-500 (tlačítka, pruh Výzva) */
-  --color-on-brand: #141414;
+  /* Barva webu – škála Tailwind teal.
+     Tmavý režim: brand-500 = výplň tlačítek (text na ní on-brand), brand-400 = hover výplně a akcenty
+     (nadtitulky, ikony, odkazy), brand-300 = hover odkazů.
+     Kontrast (WCAG AA ≥ 4.5:1): on-brand na brand-500 7:1, brand-400 na canvas 10.2:1, brand-400 na raised 9.4:1,
+     fg na canvas 17:1, muted na canvas 8.3:1, muted na elevated 6.7:1. */
+  --color-brand-50: oklch(98.4% 0.014 180.72);
+  --color-brand-100: oklch(95.3% 0.051 180.801);
+  --color-brand-200: oklch(91% 0.096 180.426);
+  --color-brand-300: oklch(85.5% 0.138 181.071);
+  --color-brand-400: oklch(77.7% 0.152 181.912);
+  --color-brand-500: oklch(70.4% 0.14 182.503);
+  --color-brand-600: oklch(60% 0.118 184.704);
+  --color-brand-700: oklch(51.1% 0.096 186.391);
+  --color-brand-800: oklch(43.7% 0.078 188.216);
+  --color-brand-900: oklch(38.6% 0.063 188.416);
+  --color-brand-950: oklch(27.7% 0.046 192.524);
+  /* Text na výplni brand-500 (tlačítka) */
+  --color-on-brand: #04201d;
 
-  /* Tmavá pro text, tmavé sekce a patičku; karty na tmavém; světlé sekce, karty a pole formulářů */
-  --color-ink: #141414;
-  --color-ink-soft: #262626;
-  --color-surface: #f4f4f4;
+  /* Tmavý režim – plochy od nejtmavší: deep (pruhy, patička) → canvas (stránka) → raised (karty)
+     → elevated (pole formulářů, hover). Text: fg (hlavní), muted (doplňkový). Linky: line, line-strong. */
+  --color-deep: oklch(14% 0.009 220);
+  --color-canvas: oklch(17% 0.01 220);
+  --color-raised: oklch(21.5% 0.012 220);
+  --color-elevated: oklch(26% 0.014 220);
+  --color-fg: oklch(96% 0.006 200);
+  --color-muted: oklch(74% 0.013 215);
+  --color-line: oklch(100% 0 0 / 0.08);
+  --color-line-strong: oklch(100% 0 0 / 0.16);
+}
+
+html {
+  color-scheme: dark;
 }
 
 body {
-  @apply bg-white font-sans text-ink antialiased;
+  @apply bg-canvas font-sans text-fg antialiased;
 }
 
-/* Typografie obsahu článků z Markdownu */
+::selection {
+  @apply bg-brand-500/30 text-fg;
+}
+
+/* Jemná technická mřížka (hero, výzva, mobilní menu). K okrajům ji rozpouští maska u použití
+   (mask-fade-*) – žádné ostré hrany ani záře. */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, oklch(100% 0 0 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(100% 0 0 / 0.045) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+}
+
+@utility mask-fade-center {
+  mask-image: radial-gradient(ellipse 60% 55% at 50% 30%, black, transparent);
+}
+
+@utility mask-fade-corner {
+  mask-image: radial-gradient(ellipse 70% 70% at 85% 15%, black, transparent);
+}
+
+/* Typografie obsahu z Markdownu (články, služby, textové bloky) */
 .prose-content {
   @apply space-y-5 leading-relaxed;
 
   & h2 {
-    @apply mt-10 text-3xl font-semibold tracking-tight;
+    @apply mt-12 text-2xl font-semibold tracking-tight text-fg md:text-3xl;
   }
 
   & h3 {
-    @apply mt-8 text-xl font-semibold;
+    @apply mt-8 text-xl font-semibold text-fg;
+  }
+
+  /* Obsah začíná na stejné lince jako sousední sloupec (karta „Co zahrnuje“, nadpis bloku) */
+  & > :first-child {
+    @apply mt-0;
+  }
+
+  & strong {
+    @apply font-semibold text-fg;
   }
 
   & a {
-    @apply font-medium text-brand-700 underline underline-offset-4 hover:text-ink;
+    @apply font-medium text-brand-400 underline decoration-brand-400/40 underline-offset-4 transition-colors hover:text-brand-300 hover:decoration-brand-300;
   }
 
   & ul {
-    @apply list-disc pl-6 marker:text-brand-500;
+    @apply list-disc space-y-2 pl-6 marker:text-brand-400;
   }
 
   & ol {
-    @apply list-decimal pl-6 marker:font-semibold marker:text-brand-700;
+    @apply list-decimal space-y-2 pl-6 marker:font-mono marker:text-brand-400;
   }
 
   & blockquote {
-    @apply border-l-4 border-brand-500 pl-4 italic;
+    @apply rounded-r-2xl border-l-2 border-brand-500 bg-raised/60 py-3 pr-4 pl-5 italic;
   }
 
   & pre {
-    @apply overflow-x-auto bg-ink p-4 text-sm text-white;
+    @apply overflow-x-auto rounded-2xl border border-line bg-deep p-5 text-sm;
   }
 
   & code {
-    @apply font-mono text-sm;
+    @apply font-mono text-[0.9em] text-brand-200;
   }
-
 
   & table {
     @apply w-full border-collapse text-left;
@@ -77,25 +117,25 @@ body {
 
   & th,
   & td {
-    @apply border border-ink/15 px-3 py-2;
+    @apply border border-line px-3 py-2;
+  }
+
+  & th {
+    @apply bg-raised font-semibold text-fg;
   }
 }
 
-/* Markdown na tmavém pozadí a na výplni v barvě webu (banner). Utility třídy [&_a]:… by pravidla výše
-   nepřebily – ta nejsou ve vrstvě (@layer) Tailwindu. */
-.prose-on-dark .prose-content {
-  & a {
-    @apply text-brand-500 hover:text-white;
-  }
-
-  & li::marker {
-    @apply text-brand-500;
-  }
-}
-
+/* Markdown na výplni v barvě webu (banner) – odkazy a odrážky v barvě textu. Utility třídy [&_a]:…
+   by pravidla výše nepřebily – ta nejsou ve vrstvě (@layer) Tailwindu. */
 .prose-on-brand .prose-content {
+  & strong,
+  & h2,
+  & h3 {
+    color: inherit;
+  }
+
   & a {
-    @apply text-on-brand hover:opacity-70;
+    @apply text-on-brand decoration-on-brand/40 hover:opacity-70;
   }
 
   & li::marker {
@@ -103,48 +143,48 @@ body {
   }
 }
 
-/* --- Pohyb: animace při scrollu a vstup úvodní fotky ------------------------------------------------
+/* --- Pohyb: decentní animace při scrollu a vstup úvodní sekce --------------------------------------
    Prvky s `data-reveal` skrývá třída `reveal-ready` na <html> (nastaví ji skript v layoutu jen s JS
    a bez „omezit pohyb“) a odkryje je components/ScrollEffects, když vjedou do obrazovky.
    Hero se animuje čistě v CSS hned při načtení – nečeká na JavaScript. */
 @keyframes reveal-up {
   from {
     opacity: 0;
-    transform: translate3d(0, 1.5rem, 0);
+    transform: translate3d(0, 0.75rem, 0);
   }
 }
 
-@keyframes hero-zoom {
+@keyframes fade-in {
   from {
-    transform: scale(1.08);
+    opacity: 0;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .reveal-ready [data-reveal] {
     transition:
-      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     transition-delay: var(--reveal-delay, 0ms);
   }
 
   .reveal-ready [data-reveal]:not([data-revealed]) {
     opacity: 0;
-    transform: translate3d(0, 2rem, 0);
+    transform: translate3d(0, 1rem, 0);
   }
 
   .animate-reveal {
-    animation: reveal-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: reveal-up 1s cubic-bezier(0.22, 1, 0.36, 1) both;
     animation-delay: var(--reveal-delay, 0ms);
   }
 
-  .animate-hero-zoom {
-    animation: hero-zoom 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  .animate-fade-in {
+    animation: fade-in 1.6s ease-out both;
   }
 }
 
 /* --- Banner přes stránku (features/promo-banner) -------------------------------------------------------
-   Modální <dialog>: zatmavené pozadí je ::backdrop (barva ink – ::backdrop v starších prohlížečích nedědí
+   Modální <dialog>: zatmavené pozadí je ::backdrop (barva deep – ::backdrop v starších prohlížečích nedědí
    proměnné, proto natvrdo). Otevření i zavření je přechod v CSS (@starting-style, allow-discrete);
    prohlížeč bez podpory banner jen ukáže a schová. Stránka pod bannerem se neposouvá. */
 html:has(.promo-banner[open]) {
@@ -152,8 +192,8 @@ html:has(.promo-banner[open]) {
 }
 
 .promo-banner::backdrop {
-  background: rgb(20 20 20 / 0.7);
-  backdrop-filter: blur(3px);
+  background: rgb(6 9 11 / 0.75);
+  backdrop-filter: blur(6px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -168,7 +208,7 @@ html:has(.promo-banner[open]) {
 
   .promo-banner:not([open]) {
     opacity: 0;
-    transform: translate3d(0, 2rem, 0) scale(0.96);
+    transform: translate3d(0, 1rem, 0) scale(0.98);
   }
 
   .promo-banner:not([open])::backdrop {
@@ -178,7 +218,7 @@ html:has(.promo-banner[open]) {
   @starting-style {
     .promo-banner[open] {
       opacity: 0;
-      transform: translate3d(0, 2rem, 0) scale(0.96);
+      transform: translate3d(0, 1rem, 0) scale(0.98);
     }
 
     .promo-banner[open]::backdrop {

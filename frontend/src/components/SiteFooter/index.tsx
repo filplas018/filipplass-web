@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -20,29 +21,43 @@ type Props = {
   cookieSettings: boolean;
 };
 
-const linkClass = "text-white/70 transition-colors hover:text-brand-500";
-const headingClass = "font-semibold text-white";
+const linkClass = "text-muted transition-colors hover:text-fg";
+const headingClass = "font-mono text-xs font-medium tracking-[0.18em] text-brand-400 uppercase";
 
+// Patička: nahoře text z Nastavení webu a velký e-mail první provozovny, pod nimi sloupce služeb, odkazů
+// a kontaktů, dole logo s povinnými údaji.
 export function SiteFooter({ settings, services, locations, links, year, cookieSettings }: Props) {
+  const logo = settings.logo_inverted ?? settings.logo;
+  const email = locations[0]?.email;
   return (
-    <footer className="bg-ink text-white">
-      <Container className="py-20">
-        <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr_1fr_1.4fr]">
-          <div>
-            {settings.logo_inverted ? (
-              <Image src={settings.logo_inverted} alt={settings.site_name} width={130} height={80} unoptimized className="h-20 w-auto" />
-            ) : (
-              <p className="text-3xl font-bold">{settings.site_name}</p>
+    <footer className="border-t border-line bg-deep">
+      <Container className="pt-20 pb-10 md:pt-28">
+        <div className="grid gap-10 border-b border-line pb-16 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div className="max-w-2xl">
+            {settings.tagline && <p className={headingClass}>{settings.tagline}</p>}
+            {settings.footer_text && (
+              <p className="mt-6 text-2xl leading-snug font-medium tracking-tight text-balance text-fg md:text-3xl">
+                {settings.footer_text}
+              </p>
             )}
-            {settings.tagline && (
-              <p className="mt-4 text-sm font-semibold tracking-wider text-brand-500 uppercase">{settings.tagline}</p>
-            )}
-            {settings.footer_text && <p className="mt-4 max-w-xs leading-relaxed text-white/60">{settings.footer_text}</p>}
           </div>
+          {email && (
+            <a
+              href={emailHref(email)}
+              className="group inline-flex items-center gap-3 justify-self-start text-xl font-medium tracking-tight break-all text-fg transition-colors hover:text-brand-300 md:text-2xl"
+            >
+              {email}
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-line-strong text-brand-400 transition-colors group-hover:border-brand-400/50">
+                <ArrowUpRight aria-hidden="true" className="size-4" />
+              </span>
+            </a>
+          )}
+        </div>
 
+        <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-3">
           <nav aria-label="Služby">
             <p className={headingClass}>Služby</p>
-            <ul className="mt-5 grid gap-2.5">
+            <ul className="mt-6 grid gap-3 text-sm">
               {services.map((service) => (
                 <li key={service.id}>
                   <Link href={`/sluzby/${service.slug}`} className={linkClass}>
@@ -55,7 +70,7 @@ export function SiteFooter({ settings, services, locations, links, year, cookieS
 
           <nav aria-label="Odkazy">
             <p className={headingClass}>Web</p>
-            <ul className="mt-5 grid gap-2.5">
+            <ul className="mt-6 grid gap-3 text-sm">
               {links.map((item) => (
                 <li key={item.id}>
                   <Link href={item.href} className={linkClass}>
@@ -66,35 +81,40 @@ export function SiteFooter({ settings, services, locations, links, year, cookieS
             </ul>
           </nav>
 
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+          <div className="grid content-start gap-8">
             {locations.map((location) => (
-              <address key={location.id} className="not-italic">
+              <address key={location.id} className="text-sm not-italic">
                 <p className={headingClass}>{location.name}</p>
-                <p className="mt-4 leading-relaxed text-white/70">
-                  {location.street}
-                  <br />
-                  {location.city}
-                </p>
-                {location.phone && (
-                  <a href={phoneHref(location.phone)} className={`mt-2 block ${linkClass}`}>
-                    {location.phone}
-                  </a>
-                )}
-                {location.email && (
-                  <a href={emailHref(location.email)} className={`block ${linkClass}`}>
-                    {location.email}
-                  </a>
-                )}
+                <div className="mt-6 grid gap-1.5 text-muted">
+                  {/* Jen vyplněné řádky – bez prázdných mezer */}
+                  {[location.street, location.city].filter(Boolean).map((line) => (
+                    <span key={line}>{line}</span>
+                  ))}
+                  {location.phone && (
+                    <a href={phoneHref(location.phone)} className={linkClass}>
+                      {location.phone}
+                    </a>
+                  )}
+                  {location.email && (
+                    <a href={emailHref(location.email)} className={`break-all ${linkClass}`}>
+                      {location.email}
+                    </a>
+                  )}
+                </div>
               </address>
             ))}
           </div>
         </div>
 
-        <div className="mt-16 grid gap-4 border-t border-white/10 pt-8 text-sm text-white/50 md:grid-cols-[1fr_auto] md:items-start">
-          <div>
-            {settings.legal_text && <p className="max-w-3xl leading-relaxed">{settings.legal_text}</p>}
-            <p className="mt-2">
-              © {year} {settings.site_name}
+        <div className="flex flex-col gap-6 border-t border-line pt-8 text-sm text-muted md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+            {logo ? (
+              <Image src={logo} alt={settings.site_name} width={130} height={80} unoptimized className="h-8 w-auto" />
+            ) : (
+              <p className="text-lg font-semibold tracking-tight text-fg">{settings.site_name}</p>
+            )}
+            <p>
+              {settings.legal_text && <span>{settings.legal_text} · </span>}© {year} {settings.site_name}
             </p>
           </div>
           {cookieSettings && <CookieSettingsButton />}

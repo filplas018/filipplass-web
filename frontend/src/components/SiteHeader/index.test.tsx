@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
 import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import type Lenis from "lenis";
+import { useLenis } from "lenis/react";
 import { usePathname } from "next/navigation";
 import type { ComponentProps } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -8,11 +10,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SiteHeader } from "./index";
 
 vi.mock("next/navigation", () => ({ usePathname: vi.fn() }));
+vi.mock("lenis/react", () => ({ useLenis: vi.fn() }));
 
 const PROPS: ComponentProps<typeof SiteHeader> = {
   siteName: "Launchpad",
-  logoUrl: "https://cms.example.cz/assets/logo",
-  logoInvertedUrl: "https://cms.example.cz/assets/logo-inverted",
+  logoUrl: "https://cms.example.cz/assets/logo-inverted",
   links: [
     { id: 1, label: "Služby", href: "/sluzby" },
     { id: 2, label: "Obchod", href: "/obchod" },
@@ -92,22 +94,19 @@ describe("SiteHeader", () => {
     expect(mainNavigation().getByRole("link", { name: "Služby" })).not.toHaveAttribute("aria-current");
   });
 
-  it("nad hero ukazuje světlé logo, po odscrollování tmavé", () => {
+  it("ukazuje logo z CMS s odkazem na úvod – nahoře i po odscrollování", () => {
     render(<SiteHeader {...PROPS} />);
     const logo = () => screen.getByRole("img", { name: "Launchpad" });
 
-    expect(logo()).toHaveAttribute("src", PROPS.logoInvertedUrl);
+    expect(logo()).toHaveAttribute("src", PROPS.logoUrl);
     expect(logo().closest("a")).toHaveAttribute("href", "/");
 
     scrollTo(200);
     expect(logo()).toHaveAttribute("src", PROPS.logoUrl);
-
-    scrollTo(0);
-    expect(logo()).toHaveAttribute("src", PROPS.logoInvertedUrl);
   });
 
   it("bez loga v CMS zobrazí název webu textem", () => {
-    render(<SiteHeader {...PROPS} logoUrl={null} logoInvertedUrl={null} />);
+    render(<SiteHeader {...PROPS} logoUrl={null} />);
 
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Launchpad" })).toHaveAttribute("href", "/");
@@ -119,7 +118,7 @@ describe("SiteHeader", () => {
     expect(screen.getByRole("link", { name: "Napište nám" })).toHaveAttribute("href", "/kontakt#formular");
   });
 
-  it("mobilní menu otevře a zavře tlačítko; otevřené menu přepne na tmavé logo", async () => {
+  it("mobilní menu otevře a zavře tlačítko", async () => {
     render(<SiteHeader {...PROPS} />);
     const toggle = screen.getByRole("button", { name: "Otevřít menu" });
     expect(toggle).toHaveAttribute("aria-expanded", "false");
@@ -130,7 +129,6 @@ describe("SiteHeader", () => {
     expect(toggle).toHaveAttribute("aria-expanded", "true");
     expect(toggle).toHaveAccessibleName("Zavřít menu");
     expect(toggle).toHaveAttribute("aria-controls", screen.getByRole("navigation", { name: "Mobilní navigace" }).id);
-    expect(screen.getByRole("img", { name: "Launchpad" })).toHaveAttribute("src", PROPS.logoUrl);
 
     await userEvent.click(toggle);
 
@@ -171,6 +169,22 @@ describe("SiteHeader", () => {
     await userEvent.click(screen.getByRole("link", { name: "Launchpad" }));
 
     expect(screen.queryByRole("navigation", { name: "Mobilní navigace" })).not.toBeInTheDocument();
+  });
+
+  it("Esc mobilní menu zavře; dokud je otevřené, stránka pod ním se neposouvá", async () => {
+    const lenis = { stop: vi.fn(), start: vi.fn() };
+    vi.mocked(useLenis).mockReturnValue(lenis as unknown as Lenis);
+    render(<SiteHeader {...PROPS} />);
+    await userEvent.click(screen.getByRole("button", { name: "Otevřít menu" }));
+    expect(lenis.stop).toHaveBeenCalledOnce();
+    await userEvent.keyboard("a");
+    expect(screen.getByRole("navigation", { name: "Mobilní navigace" })).toBeInTheDocument();
+
+    await userEvent.keyboard("{Escape}");
+
+    expect(screen.queryByRole("navigation", { name: "Mobilní navigace" })).not.toBeInTheDocument();
+    expect(lenis.start).toHaveBeenCalledOnce();
+    vi.mocked(useLenis).mockReturnValue(undefined);
   });
 
   it.each([

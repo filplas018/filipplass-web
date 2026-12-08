@@ -1,31 +1,43 @@
-// Ukázkový obsah šablony (cms/seed/seed.mjs ho nahraje do prázdného Directusu). Firma „Launchpad“
-// je vymyšlená – nový web ze šablony tady přepíše texty, fotky v images/ a provozovny na své
-// (nebo obsah po prvním nahrání upraví v administraci; tento soubor se pak už nepoužije).
+// Výchozí obsah webu filipplass.cz (cms/seed/seed.mjs ho nahraje do prázdného Directusu). Po prvním
+// nahrání se obsah mění už jen v administraci – tento soubor se pak nepoužije.
 // "@klíč" = obrázek cms/seed/images/<klíč>.(jpg|svg), seed ho nahraje a nahradí ID souboru.
 // "#locations:<název>" / "#pages:<adresa>" = ID už vytvořené provozovny / stránky (vazba M2O).
 // Kolekce se vytváří v pořadí tohoto souboru – odkazovaná kolekce musí být výš.
 
-const HQ = "#locations:Kancelář Praha";
+// Kontakt pro formuláře a strukturovaná data (bez provozovny s adresou)
+const HQ = "#locations:Filip Plass";
+
+const PHONE = "+420 773 030 015";
+const EMAIL = "filipplass@gmail.com";
+const LINKEDIN = "https://www.linkedin.com/in/filip-plass-5167b0241/";
+
+// Fakturační a povinné údaje podle ARES (IČO 17384451, živnostenský rejstřík, neplátce DPH)
+const BILLING = {
+  name: "Filip Plass",
+  street: "Rumburských hrdinů 821, Arnultovice",
+  city: "473 01 Nový Bor",
+  ico: "17384451",
+};
 
 const LEGAL_TEXT =
-  "Launchpad s.r.o., Ukázková 1, 110 00 Praha 1 · IČ: 12345678 · DIČ: CZ12345678 · " +
-  "Zapsáno v obchodním rejstříku vedeném Městským soudem v Praze, oddíl C, vložka 000000.";
+  `${BILLING.name} · ${BILLING.street}, ${BILLING.city} · IČO: ${BILLING.ico} · Neplátce DPH · ` +
+  "Fyzická osoba zapsaná v živnostenském rejstříku";
 
 // Blok stránky: { collection: "block_…", item: { pole bloku } }
 const block = (collection, item) => ({ collection, item });
 
 export const singletons = {
   site_settings: {
-    site_name: "Launchpad",
-    tagline: "Ukázkový web ze šablony",
+    site_name: "Filip Plass",
+    tagline: "Software na míru · digitalizace · automatizace",
     logo: "@logo",
     logo_inverted: "@logo-inverted",
     seo_description:
-      "Konzultace, návrh, realizace a podpora pro malé firmy, organizace i jednotlivce. Ukázkový web šablony Launchpad.",
+      "Filip Plass – softwarový vývojář z Liberce. Řešení na míru na cokoli: aplikace, digitalizace a automatizace firemních procesů, geodata i webové stránky pro malé i velké projekty.",
     og_image: "@hero-home",
-    header_cta_label: "Napište nám",
+    header_cta_label: "Napište mi",
     header_cta_url: "/kontakt#formular",
-    footer_text: "Pomáháme malým firmám a organizacím s projekty od prvního nápadu po dlouhodobou podporu.",
+    footer_text: "Software na míru na cokoli – digitalizace, automatizace, aplikace i weby pro malé i velké projekty.",
     legal_text: LEGAL_TEXT,
     privacy_page: "#pages:/ochrana-osobnich-udaju",
     service_cta_label: "Mám zájem",
@@ -33,9 +45,8 @@ export const singletons = {
     service_other_eyebrow: "Další služby",
     service_other_title: "Mohlo by se vám hodit",
     service_form_eyebrow: "Co dál?",
-    service_form_title: "Napište nám",
-    service_form_text:
-      "Popište, co potřebujete – klidně jen pár vět. Ozveme se obvykle do druhého pracovního dne.",
+    service_form_title: "Napište mi",
+    service_form_text: "Popište, co potřebujete – stačí pár vět. Ozvu se vám a domluvíme další postup.",
     service_form_location: HQ,
   },
 };
@@ -44,35 +55,14 @@ export const collections = {
   locations: [
     {
       sort: 1,
-      name: "Kancelář Praha",
-      street: "Ukázková 1",
-      city: "110 00 Praha 1",
-      map_url: "https://mapy.cz/zakladni?q=Praha",
-      phone: "+420 123 456 789",
-      email: "info@example.com",
-      opening_hours: [
-        { days: "Pondělí – pátek", hours: "9:00 – 17:00" },
-        { days: "Sobota – neděle", hours: "zavřeno" },
-      ],
-      note: "Schůzku mimo otevírací dobu rádi domluvíme.",
-      cta_title: "Chcete se potkat?",
-      cta_text: "Napište nám, co řešíte, a domluvíme schůzku v kanceláři nebo online.",
-      cta_label: "Napsat zprávu",
-      cta_url: "/kontakt#formular",
-    },
-    {
-      sort: 2,
-      name: "Pobočka Brno",
-      street: "Vzorová 2",
-      city: "602 00 Brno",
-      map_url: "https://mapy.cz/zakladni?q=Brno",
-      phone: "+420 987 654 321",
-      email: "brno@example.com",
-      opening_hours: [
-        { days: "Pondělí – čtvrtek", hours: "9:00 – 16:00" },
-        { days: "Pátek", hours: "po domluvě" },
-      ],
-      note: null,
+      name: "Filip Plass",
+      street: null,
+      city: "Liberec",
+      map_url: null,
+      phone: PHONE,
+      email: EMAIL,
+      opening_hours: [],
+      note: "Pracuji na dálku po celé republice, osobně se rád potkám v Liberci a okolí.",
       cta_title: null,
       cta_text: null,
       cta_label: null,
@@ -84,80 +74,224 @@ export const collections = {
     {
       sort: 1,
       status: "published",
-      title: "Konzultace",
-      slug: "konzultace",
-      icon: "messages-square",
-      summary: "Projdeme s vámi cíle, možnosti a rozpočet a navrhneme, kudy se vydat.",
-      image: "@service-consulting",
-      intro: "Dobrý projekt začíná dobrou otázkou. Na konzultaci zjistíme, co opravdu potřebujete.",
+      title: "Aplikace na míru",
+      slug: "aplikace-na-miru",
+      icon: "code",
+      summary: "Interní systémy, evidence zakázek, CRM a ERP – přesně podle toho, jak vaše firma pracuje.",
+      image: "@service-apps",
+      intro:
+        "Krabicový software umí spoustu věcí, které nepotřebujete, a zrovna tu jednu důležitou ne. Aplikace na míru dělá přesně to, co vaše firma potřebuje.",
       content: [
-        "## Jak konzultace probíhá",
+        "## Co můžu postavit",
         "",
-        "Sejdeme se v kanceláři nebo online. Probereme, co vás trápí, co už máte a čeho chcete dosáhnout. " +
-          "Do týdne dostanete shrnutí s doporučeným postupem a odhadem ceny.",
+        "- systém pro řízení zakázek od poptávky po fakturaci,",
+        "- evidenci zákazníků, kontaktů a obchodních případů (CRM),",
+        "- plánování lidí, strojů a termínů s kalendářem a mapou,",
+        "- sklad, dokumenty, fotogalerie a schvalování,",
+        "- klientský portál, přes který zákazníci sledují stav své zakázky.",
         "",
-        "## Pro koho je",
+        "## Jak takovou aplikaci stavím",
         "",
-        "- pro firmy, které stojí před větší změnou",
-        "- pro organizace, které potřebují nezávislý pohled",
-        "- pro každého, kdo neví, kde začít",
+        "Aplikace běží v prohlížeči – na počítači, tabletu i telefonu, bez instalace. Každý uživatel vidí a smí " +
+          "jen to, co mu dovolí jeho role. Vyvíjím po etapách: první použitelná verze je brzy a další funkce " +
+          "přidáváme podle toho, co se v provozu ukáže jako potřebné.",
       ].join("\n"),
-      highlights: [{ text: "Úvodní schůzka zdarma" }, { text: "Písemné shrnutí a doporučení" }, { text: "Odhad ceny a termínů" }],
-      seo_description: "Konzultace projektu: cíle, možnosti, rozpočet a doporučený postup.",
+      highlights: [
+        { text: "Webová aplikace pro počítač, tablet i telefon" },
+        { text: "Role a oprávnění pro každého uživatele" },
+        { text: "Vývoj po etapách s průběžnými ukázkami" },
+      ],
+      seo_description: "Vývoj aplikací na míru: interní systémy, evidence zakázek, CRM a ERP pro malé i větší firmy.",
     },
     {
       sort: 2,
       status: "published",
-      title: "Návrh",
-      slug: "navrh",
-      icon: "pen-tool",
-      summary: "Z nápadu uděláme konkrétní plán – s náčrty, rozpočtem a harmonogramem.",
-      image: "@service-design",
-      intro: "Návrh převede nápad do podoby, kterou můžete ukázat, ocenit a schválit.",
+      title: "Digitalizace",
+      slug: "digitalizace",
+      icon: "trending-up",
+      summary: "Papíry, tabulky v Excelu a přepisování údajů nahradím přehlednou aplikací.",
+      image: "@service-digitalization",
+      intro:
+        "Když se stejné údaje přepisují z papíru do Excelu a z Excelu do e-mailu, ztrácí se čas i přehled. Digitalizace dá všechno na jedno místo.",
       content: [
-        "## Co dostanete",
+        "## Typické situace",
         "",
-        "Přehledný návrh řešení s náčrty, rozdělením do etap a cenou za každou z nich. " +
-          "Víte přesně, co vás čeká, ještě než se začne pracovat.",
+        "- formuláře a protokoly se vyplňují ručně a pak přepisují,",
+        "- přehled o zakázkách je ve sdílené tabulce, kterou umí jen jeden člověk,",
+        "- dokumenty a fotky jsou roztroušené v e-mailech a na discích,",
+        "- technické zprávy a smlouvy se pokaždé skládají ručně ve Wordu.",
+        "",
+        "## Jak postupuji",
+        "",
+        "Nejdřív projdeme, jak dnes práce skutečně probíhá a kde se zdržuje. Pak navrhnu aplikaci, do které " +
+          "se údaje zadají jednou – a dokumenty jako zprávy nebo protokoly z nich vzniknou samy, třeba ve formátu " +
+          "Word nebo PDF. Stávající data z tabulek do nové aplikace převedu.",
       ].join("\n"),
-      highlights: [{ text: "Náčrty a varianty řešení" }, { text: "Rozpočet po etapách" }, { text: "Harmonogram" }],
-      seo_description: "Návrh řešení s náčrty, rozpočtem a harmonogramem.",
+      highlights: [
+        { text: "Rozbor toho, jak dnes práce probíhá" },
+        { text: "Převod dat z tabulek a papírů" },
+        { text: "Dokumenty generované z údajů v aplikaci" },
+      ],
+      seo_description: "Digitalizace firemních procesů: z papírů a Excelu do přehledné aplikace s generováním dokumentů.",
     },
     {
       sort: 3,
       status: "published",
-      title: "Realizace",
-      slug: "realizace",
-      icon: "rocket",
-      summary: "Schválený návrh dotáhneme do konce – v domluveném termínu a rozpočtu.",
-      image: "@service-implementation",
-      intro: "Realizaci vede jeden člověk, který o projektu ví všechno a průběžně vás informuje.",
+      title: "Automatizace",
+      slug: "automatizace",
+      icon: "settings",
+      summary: "Opakující se práci, připomínky a hlídání termínů za vás udělá počítač.",
+      image: "@service-automation",
+      intro: "Spoustu rutinní práce zvládne počítač sám – spolehlivě, včas a bez únavy.",
       content: [
-        "## Bez překvapení",
+        "## Co se dá automatizovat",
         "",
-        "Pracujeme po etapách. Po každé etapě uvidíte výsledek a rozhodnete, jestli pokračovat. " +
-          "Změny řešíme hned, ne až na konci.",
+        "- upozornění e-mailem nebo v aplikaci, když se blíží termín nebo končí platnost,",
+        "- denní připomínky lidem, kteří ještě něco nevyplnili,",
+        "- pravidelné přehledy a exporty, které dnes někdo ručně skládá,",
+        "- přenos dat mezi systémy, které spolu samy nemluví,",
+        "- zpracování souborů a dokumentů ve velkém.",
+        "",
+        "## Malé i velké automatizace",
+        "",
+        "Někdy stačí skript, který jednou týdně ušetří hodinu práce. Jindy je automatizace součástí celého " +
+          "systému – plánovač hlídá termíny techniky a správcům sám posílá upozornění.",
       ].join("\n"),
-      highlights: [{ text: "Jeden kontakt po celou dobu" }, { text: "Předání po etapách" }, { text: "Dokumentace k výsledku" }],
-      seo_description: "Realizace projektu po etapách, v termínu a rozpočtu.",
+      highlights: [
+        { text: "Upozornění a připomínky e-mailem i v aplikaci" },
+        { text: "Pravidelné přehledy a exporty" },
+        { text: "Přenos dat mezi systémy" },
+      ],
+      seo_description: "Automatizace rutinní práce: upozornění, připomínky, přehledy, exporty a přenos dat mezi systémy.",
     },
     {
       sort: 4,
       status: "published",
-      title: "Podpora",
-      slug: "podpora",
-      icon: "headset",
-      summary: "Po předání nezmizíme – pomůžeme s provozem, úpravami i dalším rozvojem.",
-      image: "@service-support",
-      intro: "Projekt předáním nekončí. Zůstáváme po ruce, když je potřeba něco upravit nebo vyřešit.",
+      title: "Webové stránky",
+      slug: "webove-stranky",
+      icon: "pen-tool",
+      summary: "Rychlý a bezpečný web, jehož obsah si spravujete sami v přehledné administraci.",
+      image: "@service-design",
+      intro:
+        "Web, který dobře vypadá na telefonu, rychle se načítá a kvůli změně textu nemusíte nikomu volat.",
       content: [
-        "## Jak podpora funguje",
+        "## Co dostanete",
         "",
-        "Napíšete nebo zavoláte, my se ozveme do jednoho pracovního dne. Drobné úpravy děláme průběžně, " +
-          "větší změny naplánujeme a předem oceníme.",
+        "- web s vlastním vzhledem v barvách vaší firmy,",
+        "- administraci, ve které měníte texty, fotky, stránky, menu i články,",
+        "- kontaktní formulář s ochranou proti spamu, poptávky chodí do vaší schránky,",
+        "- základy SEO: popisky stránek, mapu webu a strukturovaná data pro vyhledávače,",
+        "- cookie lištu a stránku o ochraně osobních údajů.",
+        "",
+        "## Provoz",
+        "",
+        "Web běží na serveru v České republice, každý den se zálohuje a každá úprava kódu před nasazením projde " +
+          "automatickými testy.",
       ].join("\n"),
-      highlights: [{ text: "Odpověď do jednoho pracovního dne" }, { text: "Pravidelná kontrola" }, { text: "Plánování dalšího rozvoje" }],
-      seo_description: "Podpora po předání projektu: provoz, úpravy a další rozvoj.",
+      highlights: [
+        { text: "Administrace pro správu obsahu" },
+        { text: "Kontaktní formulář s ochranou proti spamu" },
+        { text: "Hosting v ČR a denní zálohy" },
+      ],
+      seo_description: "Webové stránky s administrací obsahu, kontaktním formulářem, SEO a provozem v ČR.",
+    },
+    {
+      sort: 5,
+      status: "published",
+      title: "Napojení a integrace",
+      slug: "napojeni-a-integrace",
+      icon: "handshake",
+      summary: "Propojím aplikace, které už používáte, aby si údaje předávaly samy.",
+      image: "@service-integration",
+      intro: "Účetnictví, e-shop, CRM, mapy, e-maily – když si systémy předávají data samy, nikdo je nemusí přepisovat.",
+      content: [
+        "## Příklady",
+        "",
+        "- načtení dat z veřejných API – katastr nemovitostí, RÚIAN, mapové služby ČGS nebo AOPK – i z firemních systémů,",
+        "- odesílání e-mailů a dokumentů přímo z aplikace,",
+        "- synchronizace zákazníků nebo objednávek mezi dvěma systémy,",
+        "- napojení nové aplikace na systém, který už ve firmě běží.",
+        "",
+        "## Na co dbám",
+        "",
+        "Integrace musí počítat s tím, že druhá strana občas nefunguje. Chyby proto aplikace zachytí, " +
+          "zopakuje nebo na ně upozorní – data se neztratí potichu.",
+      ].join("\n"),
+      highlights: [
+        { text: "Napojení na API a stávající systémy" },
+        { text: "Odesílání e-mailů a dokumentů" },
+        { text: "Ošetření výpadků druhé strany" },
+      ],
+      seo_description: "Napojení a integrace systémů: API, synchronizace dat a propojení se stávajícím softwarem.",
+    },
+    {
+      sort: 6,
+      status: "published",
+      title: "Mapy a geodata",
+      slug: "mapy-a-geodata",
+      icon: "map",
+      summary: "Katastr, výškopis, geologie a další veřejná geodata – načtená a vyhodnocená automaticky.",
+      image: "@service-gis",
+      intro:
+        "Místo ručního proklikávání mapových portálů načte aplikace údaje o pozemku sama – z katastru, výškopisu, " +
+        "geologických a vodohospodářských map – a rovnou z nich spočítá, co potřebujete.",
+      content: [
+        "## S jakými daty pracuji",
+        "",
+        "- katastr nemovitostí přes KN API ČÚZK a hranice parcel z RÚIAN,",
+        "- digitální model reliéfu DMR5G – nadmořská výška, sklon a směr spádu terénu,",
+        "- mapové služby ArcGIS REST: AOPK (geomorfologie, chráněná území, Natura 2000), ČGS (hydrogeologické " +
+          "rajony, sesuvy, poddolovaná území, vrty Geofondu), ISVS-VODA a VÚV TGM (záplavová území, CHOPAV, " +
+          "odběry podzemních vod, povodí a toky z DIBAVOD),",
+        "- klimatická data ERA5-Land z Copernicus Climate Data Store a návrhové srážky podle ČSN 75 9010 a PERUN,",
+        "- prostorové dotazy v PostgreSQL s PostGIS a mapy v prohlížeči (Leaflet, OpenStreetMap).",
+        "",
+        "## Co z nich může vzniknout",
+        "",
+        "Rešerše pozemku na jedno kliknutí, kontrola střetů s ochrannými pásmy na celé ploše parcely, výpočty " +
+          "podle norem nebo hotový dokument – posudek, zpráva či protokol ve Wordu a PDF.",
+        "",
+        "## Data, kterým se dá věřit",
+        "",
+        "Veřejné služby občas neodpoví. Aplikace se proto pokusí znovu, a když údaj nezíská, žádnou hodnotu si " +
+          "nevymyslí – místo ní jasně označí, co je potřeba doplnit ručně.",
+      ].join("\n"),
+      highlights: [
+        { text: "Katastr, RÚIAN a výškopis DMR5G" },
+        { text: "Mapové služby ČGS, AOPK a VÚV TGM" },
+        { text: "Prostorové výpočty v PostGIS" },
+      ],
+      seo_description:
+        "Aplikace nad veřejnými geodaty: katastr (KN API ČÚZK, RÚIAN), výškopis DMR5G, mapové služby ArcGIS ČGS, AOPK a VÚV TGM, PostGIS.",
+    },
+    {
+      sort: 7,
+      status: "published",
+      title: "Provoz a podpora",
+      slug: "provoz-a-podpora",
+      icon: "shield-check",
+      summary: "Po předání se postarám o server, zálohy, aktualizace i další rozvoj.",
+      image: "@service-support",
+      intro: "Aplikace předáním nekončí. Aby fungovala i za rok, potřebuje aktualizace, zálohy a občas úpravu.",
+      content: [
+        "## Co zajistím",
+        "",
+        "- provoz na serveru v České republice,",
+        "- denní zálohy databáze i souborů mimo server a pravidelnou kontrolu obnovy,",
+        "- bezpečnostní aktualizace knihoven a systému,",
+        "- drobné úpravy a další rozvoj podle potřeb provozu.",
+        "",
+        "## Spolupráce na delší dobu",
+        "",
+        "Většina aplikací se po spuštění dál vyvíjí – přibývají uživatelé, funkce i data. Rád zůstanu " +
+          "u projektu a budu ho rozvíjet s vámi.",
+      ].join("\n"),
+      highlights: [
+        { text: "Server v ČR a denní zálohy" },
+        { text: "Bezpečnostní aktualizace" },
+        { text: "Úpravy a další rozvoj" },
+      ],
+      seo_description: "Provoz a podpora aplikací a webů: server v ČR, zálohy, aktualizace a další rozvoj.",
     },
   ],
 
@@ -171,63 +305,97 @@ export const collections = {
       seo_description: null,
       blocks: [
         block("block_hero", {
-          title: "Od nápadu k hotovému projektu",
-          text: "Konzultace, návrh, realizace a podpora pro malé firmy, organizace i jednotlivce – všechno od jednoho týmu.",
+          title: "Software na míru, který vám ušetří čas",
+          text:
+            "Jsem programátor a postavím řešení na míru úplně na cokoli – od malého nástroje po systém pro celou " +
+            "firmu. Navrhnu, naprogramuji a postarám se o provoz.",
           image: "@hero-home",
           size: "full",
           buttons: [
-            { label: "Naše služby", url: "/sluzby", variant: "primary" },
-            { label: "Kontakt", url: "/kontakt", variant: "outline" },
+            { label: "Co umím", url: "/sluzby", variant: "primary" },
+            { label: "Reference", url: "/reference", variant: "outline" },
           ],
         }),
         block("block_stats", {
-          eyebrow: "Kdo jsme",
-          title: "Malý tým, který dotahuje věci do konce",
+          eyebrow: "Kdo jsem",
+          title: "Jeden vývojář od zadání po provoz",
           text:
-            "Launchpad je vymyšlená firma, na které šablona ukazuje, co všechno se dá v administraci nastavit. " +
-            "Každý text, fotka, stránka i položka menu na tomto webu se mění v Directusu.",
-          button_label: "Kontaktujte nás",
-          button_url: "/kontakt",
+            "Jmenuji se Filip Plass a jsem softwarový vývojář z Liberce. Vyvíjím interní aplikace, CRM a ERP " +
+            "systémy, aplikace nad mapovými daty i webové stránky. Se mnou mluvíte přímo s tím, kdo vaše řešení " +
+            "programuje.",
+          button_label: "Více o mně",
+          button_url: "/o-mne",
           stats: [
-            { value: "4", label: "služby od konzultace po podporu" },
-            { value: "2", label: "kanceláře – Praha a Brno" },
-            { value: "1", label: "kontakt po celou dobu projektu" },
+            { value: "4 roky", label: "profesionální praxe ve vývoji softwaru – od CRM a ERP po interní systémy" },
+            { value: "A–Z", label: "návrh, vývoj, nasazení i provoz v jedněch rukou" },
+            { value: "TUL", label: "Bc. z aplikované informatiky, teď navazující studium softwarového inženýrství" },
+            { value: "CZ", label: "weby provozuji na vlastním serveru v Česku s denní zálohou" },
           ],
         }),
         block("block_services", {
-          eyebrow: "Co děláme",
+          eyebrow: "Co dělám",
           title: "Služby",
-          text: "Vyberte si, s čím potřebujete pomoct – nebo nám napište a poradíme.",
+          text: "Nejčastější oblasti, se kterými pomáhám. Nenajdete tu svou? Nevadí – udělám i cokoli jiného.",
           background: "white",
         }),
+        block("block_feature_band", {
+          eyebrow: "Cokoli na míru",
+          title: "Nejsem omezený nabídkou ani technologií",
+          text:
+            "Jsem programátor, takže vám postavím jakékoli řešení na míru – na cokoli a pro jakýkoli obor. " +
+            "Služby výše jsou jen nejčastější příklady. Popište mi, co potřebujete vyřešit, technologii vyberu já.",
+          image: "@embedded",
+          points: [
+            { text: "Webové, desktopové i mobilní aplikace" },
+            { text: "Automatizace a skripty, které ušetří rutinu" },
+            { text: "Napojení libovolných systémů a API" },
+            { text: "Zpracování dat, dokumentů a map" },
+            { text: "Software pro zařízení a elektroniku (Raspberry Pi, Arduino)" },
+            { text: "…a cokoli dalšího, co vás napadne" },
+          ],
+        }),
         block("block_tiles", {
-          eyebrow: "Pro koho pracujeme",
-          title: "Malé i velké projekty",
-          text: "Každý klient má jiné potřeby – přizpůsobíme se.",
-          variant: "overlay",
-          background: "dark",
+          eyebrow: "Malé i velké projekty",
+          title: "Jednoduchý nástroj i celý systém",
+          text: "Rozsah přizpůsobím tomu, co opravdu potřebujete.",
+          variant: "cards",
+          background: "white",
           tiles: [
-            { sort: 1, title: "Jednotlivci", text: "Osobní projekty a nápady, které chcete dotáhnout.", image: "@tile-individuals" },
-            { sort: 2, title: "Malé firmy", text: "Obchody, kavárny a řemesla, kterým chybí čas i kapacity.", image: "@tile-small-business" },
-            { sort: 3, title: "Firmy", text: "Projekty s více lidmi, termíny a schvalováním.", image: "@tile-companies" },
-            { sort: 4, title: "Veřejná správa", text: "Obce a organizace s pravidly pro zakázky.", image: "@tile-public" },
+            {
+              sort: 1,
+              title: "Malé projekty",
+              text: "Web pro živnostníka, formulář, export nebo skript, který každý týden ušetří hodiny práce.",
+              image: "@tile-small-business",
+            },
+            {
+              sort: 2,
+              title: "Velké projekty",
+              text: "Interní systém pro celou firmu – zakázky, role, dokumenty, finance i sklad.",
+              image: "@tile-companies",
+            },
+            {
+              sort: 3,
+              title: "Dlouhodobá spolupráce",
+              text: "Provoz, zálohy a další rozvoj podle toho, jak vaše firma roste.",
+              image: "@tile-cooperation",
+            },
           ],
         }),
         block("block_image_text", {
-          eyebrow: "Spolupráce",
-          title: "Nejdřív posloucháme, pak navrhujeme",
+          eyebrow: "Reference",
+          title: "Systém pro řízení zakázek na vrty a studny",
           text:
-            "Každý projekt začíná rozhovorem. Zjistíme, co potřebujete, a teprve potom navrhneme řešení, " +
-            "které dává smysl pro vás i váš rozpočet.",
-          image: "@teaser",
+            "Pro firmu VRT-TECH jsem vyvinul aplikaci, která vede zakázky od poptávky po fakturaci – s mapou, " +
+            "plánováním vrtací techniky, technickými zprávami, fotkami a skladem.",
+          image: "@project-vrttech",
           image_position: "left",
           background: "surface",
-          button_label: "Jak pracujeme",
-          button_url: "/sluzby",
+          button_label: "Všechny reference",
+          button_url: "/reference",
         }),
         block("block_cta", {
-          title: "Máte projekt, se kterým potřebujete pomoct?",
-          text: "Napište nám pár vět o tom, co plánujete. Ozveme se a domluvíme další postup.",
+          title: "Máte ve firmě něco, co by šlo dělat rychleji?",
+          text: "Napište mi pár vět o tom, co vás zdržuje. Ozvu se a probereme, jak to vyřešit.",
           button_label: "Napsat zprávu",
           button_url: "/kontakt#formular",
         }),
@@ -239,62 +407,99 @@ export const collections = {
       title: "Služby",
       permalink: "/sluzby",
       seo_title: null,
-      seo_description: "Konzultace, návrh, realizace a podpora – služby ukázkové firmy Launchpad.",
+      seo_description:
+        "Aplikace na míru, digitalizace, automatizace, webové stránky, integrace a provoz – služby Filipa Plasse.",
       blocks: [
         block("block_hero", {
           title: "Služby",
-          text: "Od první konzultace po dlouhodobou podporu.",
+          text: "Od první konzultace po provoz hotového řešení.",
           image: "@hero-services",
           size: "page",
           buttons: [{ label: "Napsat zprávu", url: "#formular", variant: "primary" }],
         }),
-        block("block_text", {
-          eyebrow: "Co nabízíme",
-          title: "Celý projekt od jednoho týmu",
+        block("block_image_text", {
+          eyebrow: "Co nabízím",
+          title: "Řešení na míru místo kompromisů",
           text:
-            "Nemusíte hledat zvlášť konzultanta, návrháře a dodavatele. Projekt s vámi projdeme od začátku do " +
-            "konce a po předání zůstáváme k dispozici.",
-          layout: "split",
+            "Krabicový software často umí moc věcí, které nepotřebujete, a zrovna tu jednu důležitou ne. " +
+            "Aplikaci na míru postavím podle toho, jak vaše firma skutečně pracuje – a když se způsob práce " +
+            "změní, upravím ji. A nejsem omezený na služby z tohoto přehledu: jako programátor udělám řešení " +
+            "na míru úplně na cokoli, od webové aplikace po software pro zařízení a elektroniku.",
+          image: "@custom-workspace",
+          image_position: "right",
           background: "white",
+          button_label: null,
+          button_url: null,
         }),
-        block("block_services", { eyebrow: "Přehled", title: "Čemu se věnujeme", text: null, background: "white" }),
+        block("block_services", { eyebrow: "Přehled", title: "Čemu se věnuji", text: null, background: "white" }),
         block("block_feature_band", {
-          eyebrow: "Proč my",
-          title: "Výsledek, na který se dá spolehnout",
-          text: "Pracujeme po etapách, s jedním kontaktem a bez skrytých nákladů.",
-          image: "@why-us",
+          eyebrow: "Proč se mnou",
+          title: "Spolehlivě a bez zbytečností",
+          text: "Píšu software, který se dá dlouhodobě udržovat a rozvíjet.",
+          image: "@feature-workspace",
           points: [
-            { text: "Jeden člověk, který o projektu ví všechno" },
-            { text: "Cena po etapách – žádná překvapení" },
-            { text: "Výsledek vidíte průběžně" },
-            { text: "Podpora i po předání" },
+            { text: "Mluvíte přímo s vývojářem, bez prostředníků" },
+            { text: "Práce po etapách – výsledek vidíte průběžně" },
+            { text: "Automatické testy a zálohy jako standard" },
+            { text: "Provoz na serveru v České republice" },
+            { text: "Srozumitelné vysvětlení bez technického žargonu" },
+            { text: "Podpora a další rozvoj i po předání" },
           ],
         }),
         block("block_steps", {
           eyebrow: "Jak to probíhá",
-          title: "Čtyři kroky k hotovému projektu",
+          title: "Tři kroky k hotovému řešení",
           text: "Víte, co vás čeká a kolik to bude stát – ještě než začneme.",
           steps: [
-            { title: "Konzultace", text: "Probereme, co potřebujete a čeho chcete dosáhnout." },
-            { title: "Návrh", text: "Připravíme řešení s rozpočtem a harmonogramem." },
-            { title: "Realizace", text: "Pracujeme po etapách, výsledky vidíte průběžně." },
-            { title: "Podpora", text: "Po předání pomáháme s provozem i dalším rozvojem." },
+            {
+              title: "Konzultace",
+              text: "Probereme, co vás zdržuje a čeho chcete dosáhnout. Navrhnu řešení a odhadnu cenu.",
+            },
+            {
+              title: "Vývoj po etapách",
+              text: "Pracuji po menších celcích. Každý hned vyzkoušíte a řeknete, co upravit.",
+            },
+            {
+              title: "Předání a provoz",
+              text: "Nasadím, zaškolím a postarám se o zálohy, aktualizace i další rozvoj.",
+            },
           ],
         }),
         block("block_faq", {
           eyebrow: "Máte otázku?",
           title: "Časté dotazy",
           items: [
-            { question: "Děláte i menší zakázky?", answer: "Ano. Velikost projektu nehraje roli – důležité je, abychom vám uměli pomoct." },
-            { question: "Kolik stojí úvodní konzultace?", answer: "První schůzka je zdarma a k ničemu vás nezavazuje." },
-            { question: "Pracujete i na dálku?", answer: "Ano, schůzky i celou spolupráci zvládneme online." },
+            {
+              question: "Uděláte i něco, co v přehledu služeb není?",
+              answer:
+                "Ano, cokoli. Jsem programátor a služby na webu jsou jen nejčastější příklady. Postavím webovou, desktopovou " +
+                "i mobilní aplikaci, automatizaci, napojení na jakýkoli systém nebo software pro zařízení – stačí popsat, co potřebujete.",
+            },
+            {
+              question: "Děláte i malé zakázky?",
+              answer: "Ano. I malý nástroj nebo automatizace jedné úlohy dokáže ušetřit spoustu času – velikost projektu nehraje roli.",
+            },
+            {
+              question: "Kolik to bude stát?",
+              answer:
+                "Záleží na rozsahu. Po úvodní konzultaci připravím odhad; větší projekty dělím na etapy a každou naceňuji předem.",
+            },
+            {
+              question: "Umíte navázat na systém, který už používáme?",
+              answer:
+                "Ano. Stávající systém můžu napojit na novou aplikaci, rozšířit ho nebo postupně nahradit – podle toho, co dává smysl.",
+            },
+            {
+              question: "Pracujete i na dálku?",
+              answer: "Ano, spolupráci i schůzky zvládneme online. Osobně se rád potkám v Liberci a okolí.",
+            },
           ],
         }),
         block("block_form", {
           location: HQ,
           anchor: "formular",
           eyebrow: "Co dál?",
-          title: "Napište nám",
+          title: "Napište mi",
           text: singletons.site_settings.service_form_text,
         }),
       ],
@@ -302,74 +507,249 @@ export const collections = {
     {
       sort: 3,
       status: "published",
-      title: "Kontakt",
-      permalink: "/kontakt",
+      title: "Reference",
+      permalink: "/reference",
       seo_title: null,
-      seo_description: "Kontakty na ukázkovou firmu Launchpad – kanceláře, otevírací doba a fakturační údaje.",
+      seo_description:
+        "Reference Filipa Plasse: systém pro řízení zakázek VRT-TECH, generátor hydrogeologických posudků nad veřejnými geodaty a weby JAVIM a Truhlářství Coufal.",
       blocks: [
         block("block_hero", {
-          title: "Kontakt",
-          text: "Zavolejte, napište, nebo se zastavte v jedné z kanceláří.",
-          image: "@teaser",
+          title: "Reference",
+          text: "Výběr projektů, na kterých jsem pracoval – od webů pro řemeslníky po interní systém pro celou firmu.",
+          image: "@project-isgetera",
           size: "page",
           buttons: [],
         }),
-        block("block_locations", { eyebrow: "Kde nás najdete", title: "Kanceláře" }),
-        block("block_contacts", {
-          eyebrow: "Lidé",
-          title: "S kým budete mluvit",
-          text: null,
-          background: "surface",
-          // Bez fotek – ukázka siluet; fotku osoby nahraje klient v bloku
-          contacts: [
-            { sort: 1, name: "Jana Svobodová", position: "Vedoucí projektů", phone: "+420 777 100 200", email: "jana.svobodova@example.cz", silhouette: "female" },
-            { sort: 2, name: "Petr Dvořák", position: "Obchod", phone: "+420 777 300 400", email: "petr.dvorak@example.cz", silhouette: "male" },
-            { sort: 3, name: "Eva Králová", position: "Podpora", phone: null, email: "podpora@example.cz", silhouette: "female" },
-            { sort: 4, name: "Tomáš Černý", position: "Pobočka Brno", phone: "+420 777 500 600", email: null, silhouette: "male" },
-            { sort: 5, name: "Lucie Benešová", position: "Fakturace", phone: null, email: "fakturace@example.cz", silhouette: "female" },
-          ],
-        }),
-        block("block_form", {
-          location: HQ,
-          anchor: "formular",
-          eyebrow: "Formulář",
-          title: "Napište nám",
-          text: "Odpovíme obvykle do druhého pracovního dne.",
-        }),
-        block("block_text", {
-          eyebrow: null,
-          title: "Fakturační údaje",
-          text: [
-            "**Launchpad s.r.o.**  ",
-            "Ukázková 1, 110 00 Praha 1",
-            "",
-            "IČ: 12345678  ",
-            "DIČ: CZ12345678",
-          ].join("\n"),
-          layout: "stacked",
+        block("block_image_text", {
+          eyebrow: "Interní systém · velký projekt",
+          title: "VRT-TECH – řízení zakázek na vrty a studny",
+          text:
+            "Webová aplikace, ve které firma vede zakázky na geotermální vrty a vrtané studny od poptávky po předání. " +
+            "Každá zakázka má workflow od terénní prohlídky po závěrečnou zprávu, místo na mapě, plán vrtací " +
+            "techniky, technické zprávy a tlakové zkoušky s exportem do Wordu, dokumenty, fotogalerie, faktury " +
+            "a sklad. Práva rolí nastavuje správce a aplikace sama připomíná termíny i technické kontroly souprav. " +
+            "Postaveno na Djangu, Reactu a PostgreSQL.",
+          image: "@project-vrttech",
+          image_position: "left",
           background: "white",
+          button_label: null,
+          button_url: null,
+        }),
+        block("block_image_text", {
+          eyebrow: "Webová aplikace · geodata",
+          title: "Generátor hydrogeologických posudků",
+          text:
+            "Aplikace pro hydrogeologickou firmu, která z čísla parcely sestaví posudek pro vsakování srážkových vod " +
+            "nebo vypouštění předčištěných odpadních vod. Sama načte údaje z katastru (KN API ČÚZK, RÚIAN), " +
+            "výškopisu DMR5G a mapových služeb ArcGIS (ČGS, AOPK, ISVS-VODA, VÚV TGM), klimatická data ERA5-Land " +
+            "a návrhové srážky ČSN 75 9010 a PERUN, spočítá vsakovací zařízení podle normy a vygeneruje posudek " +
+            "ve Wordu a PDF. Postaveno na Djangu, Reactu a PostgreSQL s PostGIS.",
+          image: "@project-isgetera",
+          image_position: "right",
+          background: "surface",
+          button_label: null,
+          button_url: null,
+        }),
+        block("block_image_text", {
+          eyebrow: "Web · elektro firma",
+          title: "JAVIM – elektro firma a prodejna z Hlinska",
+          text:
+            "Web firmy, která dělá elektroinstalace, revize a rozvaděče a provozuje prodejnu elektra. Obsah si " +
+            "firma spravuje sama v administraci – stránky skládá z bloků, přidává aktuality a bannery. Poptávky " +
+            "z webu ukládá vlastní backend a posílá je e-mailem.",
+          image: "@project-javim",
+          image_position: "left",
+          background: "white",
+          button_label: "Prohlédnout web",
+          button_url: "https://ja-vim.com",
+        }),
+        block("block_image_text", {
+          eyebrow: "Web · truhlářství",
+          title: "Truhlářství Coufal – kuchyně a nábytek na míru",
+          text:
+            "Nový web pro truhláře z Včelákova u Hlinska, který nahradil starou prezentaci. Ukazuje, co truhlářství " +
+            "vyrábí, galerii realizací a formulář pro nezávaznou poptávku. Texty i fotky si majitel mění sám " +
+            "v administraci.",
+          image: "@project-coufal",
+          image_position: "right",
+          background: "surface",
+          button_label: "Prohlédnout web",
+          button_url: "https://coufal.filipplass.cz",
+        }),
+        block("block_cta", {
+          title: "Chcete podobné řešení?",
+          text: "Napište mi, co potřebujete. Rád vám ukážu, jak by to mohlo fungovat u vás.",
+          button_label: "Napsat zprávu",
+          button_url: "/kontakt#formular",
         }),
       ],
     },
     {
       sort: 4,
       status: "published",
-      title: "Blog",
-      permalink: "/blog",
+      title: "O mně",
+      permalink: "/o-mne",
       seo_title: null,
-      seo_description: "Novinky, návody a postřehy.",
+      seo_description: "Bc. Filip Plass – softwarový vývojář z Liberce: zkušenosti, vzdělání a technologie.",
       blocks: [
-        block("block_hero", { title: "Blog", text: "Novinky, návody a postřehy.", image: null, size: "compact", buttons: [] }),
-        block("block_articles", { eyebrow: null, title: null, limit: null, empty_text: "Zatím tu nejsou žádné články." }),
+        block("block_hero", {
+          title: "O mně",
+          text: "Jsem Filip Plass, softwarový vývojář z Liberce. Stavím aplikace, které firmám šetří čas.",
+          image: "@hero-about",
+          size: "page",
+          buttons: [],
+        }),
+        block("block_image_text", {
+          eyebrow: "Kdo jsem",
+          title: "Vývojář, který rozumí provozu",
+          text:
+            "Software vyvíjím profesionálně od roku 2022 – od firemního CRM a ERP přes webové stránky až po " +
+            "interní aplikace ve výrobní firmě a aplikaci, která z katastru, výškopisu a geologických map sestaví " +
+            "odborný posudek. Nejvíc mě baví najít místo, kde se ve firmě ztrácí čas, a nahradit ho aplikací, " +
+            "která práci udělá za lidi. Tři roky jsem učil programování děti a mládež, takže umím technické věci " +
+            "vysvětlit srozumitelně i lidem mimo IT.",
+          image: "@about-desk",
+          image_position: "left",
+          background: "white",
+          button_label: "Profil na LinkedInu",
+          button_url: LINKEDIN,
+        }),
+        block("block_text", {
+          eyebrow: "Praxe",
+          title: "Zkušenosti",
+          text: [
+            "- **Knorr-Bremse** · od 2025 – fullstack programátor, vývoj interních aplikací",
+            "- **Evento** · 2023–2024 – frontend developer, tvorba webových stránek a komponent",
+            "- **Effectix** · 2022–2023 – junior softwarový vývojář, vývoj firemního CRM a ERP",
+            "- **Algorithmics Česko** · 2021–2024 – lektor, výuka programovacího jazyka Python",
+          ].join("\n"),
+          layout: "split",
+          background: "surface",
+        }),
+        block("block_text", {
+          eyebrow: "Studium",
+          title: "Vzdělání",
+          text: [
+            "- **Technická univerzita v Liberci**, Fakulta mechatroniky, informatiky a mezioborových studií · od 2026 – " +
+              "navazující magisterské studium, Softwarové inženýrství",
+            "- **Technická univerzita v Liberci**, Fakulta mechatroniky, informatiky a mezioborových studií · 2022–2026 – " +
+              "Bc., Aplikovaná informatika",
+            "- **SPŠSE a VOŠ Liberec** · 2018–2022 – maturita, Informační technologie",
+          ].join("\n"),
+          layout: "split",
+          background: "white",
+        }),
+        block("block_text", {
+          eyebrow: "Nástroje",
+          title: "Technologie",
+          text: [
+            "- **Web a aplikace:** TypeScript, JavaScript, React, Next.js, Svelte, Tailwind CSS",
+            "- **Backend:** Python (Django, FastAPI), C# a .NET (MAUI, WPF), Java",
+            "- **Databáze:** PostgreSQL, Microsoft SQL Server",
+            "- **Provoz:** Docker, Linux, Git, CI/CD",
+            "- **Geodata a mapy:** PostGIS, ArcGIS REST služby, KN API ČÚZK, RÚIAN, DMR5G, Copernicus ERA5-Land, Leaflet",
+            "- **Dokumenty:** generování Wordu a PDF ze šablon (docxtpl, python-docx, LibreOffice)",
+            "- **Embedded:** C, C++, Raspberry Pi, Arduino, Yocto",
+            "",
+            "Domluvím se česky, anglicky a německy.",
+          ].join("\n"),
+          layout: "split",
+          background: "surface",
+        }),
+        block("block_cta", {
+          title: "Pojďme se domluvit",
+          text: "Napište mi, s čím potřebujete pomoct, a probereme to.",
+          button_label: "Napsat zprávu",
+          button_url: "/kontakt#formular",
+        }),
       ],
     },
     {
       sort: 5,
       status: "published",
+      title: "Kontakt",
+      permalink: "/kontakt",
+      seo_title: null,
+      seo_description: "Kontakt na Filipa Plasse – softwarového vývojáře z Liberce. Telefon, e-mail a formulář.",
+      blocks: [
+        block("block_hero", {
+          title: "Kontakt",
+          text: "Napište mi nebo zavolejte – rád proberu, s čím potřebujete pomoct.",
+          image: "@hero-contact",
+          size: "page",
+          buttons: [],
+        }),
+        block("block_contacts", {
+          eyebrow: null,
+          title: "S kým budete mluvit",
+          text: null,
+          background: "white",
+          // Bez fotky – siluetu nahradí fotka nahraná v bloku
+          contacts: [
+            { sort: 1, name: "Bc. Filip Plass", position: "Softwarový vývojář", phone: PHONE, email: EMAIL, silhouette: "male" },
+          ],
+        }),
+        block("block_text", {
+          eyebrow: "Fakturace",
+          title: "Fakturační údaje",
+          text: [
+            `**${BILLING.name}**  `,
+            `${BILLING.street}  `,
+            BILLING.city,
+            "",
+            `IČO: ${BILLING.ico}  `,
+            "Neplátce DPH  ",
+            "Fyzická osoba zapsaná v živnostenském rejstříku",
+          ].join("\n"),
+          layout: "split",
+          background: "surface",
+        }),
+        block("block_image_text", {
+          eyebrow: "Liberec",
+          title: "Z Liberce pro celou republiku",
+          text:
+            "Pracuji z Liberce pod Ještědem. Spolupráci i schůzky zvládneme online odkudkoli, osobně se rád " +
+            "potkám v Liberci a okolí.",
+          image: "@location-liberec",
+          image_position: "right",
+          background: "white",
+          button_label: "Najdete mě i na LinkedInu",
+          button_url: LINKEDIN,
+        }),
+        block("block_form", {
+          location: HQ,
+          anchor: "formular",
+          eyebrow: "Formulář",
+          title: "Napište mi",
+          text: "Popište, co potřebujete – stačí pár vět.",
+        }),
+      ],
+    },
+    {
+      sort: 6,
+      status: "published",
+      title: "Blog",
+      permalink: "/blog",
+      seo_title: null,
+      seo_description: "Postřehy z vývoje softwaru, digitalizace a automatizace.",
+      blocks: [
+        block("block_hero", {
+          title: "Blog",
+          text: "Postřehy z vývoje softwaru, digitalizace a automatizace.",
+          image: null,
+          size: "compact",
+          buttons: [],
+        }),
+        block("block_articles", { eyebrow: null, title: null, limit: null, empty_text: "Zatím tu nejsou žádné články." }),
+      ],
+    },
+    {
+      sort: 7,
+      status: "published",
       title: "Ochrana osobních údajů",
       permalink: "/ochrana-osobnich-udaju",
       seo_title: null,
-      seo_description: "Jak zpracováváme osobní údaje z kontaktních formulářů.",
+      seo_description: "Jak zpracovávám osobní údaje z kontaktního formuláře.",
       blocks: [
         block("block_text", {
           eyebrow: null,
@@ -377,31 +757,28 @@ export const collections = {
           layout: "stacked",
           background: "white",
           text: [
-            "_Vzorový text – před spuštěním webu ho upravte podle skutečného zpracování údajů._",
+            `Správcem osobních údajů je **${BILLING.name}**, IČO ${BILLING.ico}, se sídlem ${BILLING.street}, ` +
+              `${BILLING.city} (e-mail [${EMAIL}](mailto:${EMAIL})).`,
             "",
-            "Správcem osobních údajů je **Launchpad s.r.o.**, IČ 12345678, se sídlem Ukázková 1, 110 00 Praha 1 " +
-              "(e-mail [info@example.com](mailto:info@example.com)).",
+            "## Jaké údaje zpracovávám a proč",
             "",
-            "## Jaké údaje zpracováváme a proč",
-            "",
-            "Když nám pošlete zprávu přes formulář, zpracováváme jméno, e-mail, telefon a text zprávy. " +
-              "Údaje používáme jen k tomu, abychom vám odpověděli (jednání o smlouvě, čl. 6 odst. 1 písm. b) GDPR).",
+            "Když mi pošlete zprávu přes formulář, zpracovávám jméno, e-mail, telefon a text zprávy. " +
+              "Údaje používám jen k tomu, abych vám odpověděl (jednání o smlouvě, čl. 6 odst. 1 písm. b) GDPR).",
             "",
             "## Jak dlouho",
             "",
-            "Web zprávy z formuláře neukládá – rovnou je e-mailem předá do naší schránky. V ní zprávy uchováváme " +
+            "Web zprávy z formuláře neukládá – rovnou je e-mailem předá do mé schránky. V ní zprávy uchovávám " +
               "po dobu nezbytnou k vyřízení dotazu, nejdéle 3 roky.",
             "",
             "## Kdo s údaji pracuje",
             "",
-            "Zprávu z formuláře vyřizují jen naši pracovníci. Údaje neprodáváme ani nepoužíváme k marketingu. " +
-              "Podle našich pokynů s nimi při provozu webu pracují tito zpracovatelé:",
+            "Zprávy z formuláře čtu jen já. Údaje neprodávám ani nepoužívám k marketingu. " +
+              "Podle mých pokynů s nimi při provozu webu pracují tito zpracovatelé:",
             "",
-            "- správce webu – provoz, údržba a zálohy webu,",
             "- INTERNET CZ, a.s. (Forpsi) – server v České republice, na kterém web běží,",
-            "- Brevo (Francie) – doručení upozornění na novou zprávu e-mailem,",
+            "- Brevo (Francie) – doručení zprávy z formuláře e-mailem,",
             "- Cloudflare, Inc. – úložiště záloh webu a ochrana formulářů proti spamu (viz níže),",
-            "- poskytovatel našich e-mailových schránek, do kterých zprávy přicházejí.",
+            "- Google Ireland Limited – e-mailová schránka (Gmail), do které zprávy přicházejí.",
             "",
             "## Vaše práva",
             "",
@@ -410,12 +787,12 @@ export const collections = {
             "",
             "## Ochrana formulářů proti spamu",
             "",
-            "Formuláře chráníme službou Cloudflare Turnstile (Cloudflare, Inc.). Když začnete formulář " +
+            "Formuláře chráním službou Cloudflare Turnstile (Cloudflare, Inc.). Když začnete formulář " +
               "vyplňovat, načte se z jejích serverů skript, který z údajů o prohlížeči a IP adresy ověří, že " +
-              "zprávu neposílá robot. Cloudflare tyto údaje zpracovává jako náš zpracovatel jen k rozpoznání " +
+              "zprávu neposílá robot. Cloudflare tyto údaje zpracovává jako můj zpracovatel jen k rozpoznání " +
               "robotů, nepoužívá je k profilování ani reklamě (jako samostatný správce je využívá ke zlepšování " +
-              "rozpoznávání robotů). Právním základem je náš oprávněný zájem na ochraně před spamem (čl. 6 " +
-              "odst. 1 písm. f) GDPR); data jsou nezbytná pro bezpečnost formuláře, proto se na ně neptáme v cookie " +
+              "rozpoznávání robotů). Právním základem je můj oprávněný zájem na ochraně před spamem (čl. 6 " +
+              "odst. 1 písm. f) GDPR); data jsou nezbytná pro bezpečnost formuláře, proto se na ně neptám v cookie " +
               "liště. Cloudflare je certifikovaný v rámci EU-US Data Privacy Framework. Podrobnosti: " +
               "[Turnstile Privacy Addendum](https://www.cloudflare.com/turnstile-privacy-policy/).",
           ].join("\n"),
@@ -426,45 +803,108 @@ export const collections = {
 
   menu_items: [
     { sort: 1, menu: "header", visible: true, label: "Služby", page: "#pages:/sluzby", url: null },
-    { sort: 2, menu: "header", visible: true, label: "Blog", page: "#pages:/blog", url: null },
-    { sort: 3, menu: "header", visible: true, label: "Kontakt", page: "#pages:/kontakt", url: null },
-    { sort: 4, menu: "footer", visible: true, label: "Služby", page: "#pages:/sluzby", url: null },
-    { sort: 5, menu: "footer", visible: true, label: "Blog", page: "#pages:/blog", url: null },
-    { sort: 6, menu: "footer", visible: true, label: "Kontakt", page: "#pages:/kontakt", url: null },
-    { sort: 7, menu: "footer", visible: true, label: "Ochrana osobních údajů", page: "#pages:/ochrana-osobnich-udaju", url: null },
+    { sort: 2, menu: "header", visible: true, label: "Reference", page: "#pages:/reference", url: null },
+    { sort: 3, menu: "header", visible: true, label: "O mně", page: "#pages:/o-mne", url: null },
+    { sort: 4, menu: "header", visible: true, label: "Kontakt", page: "#pages:/kontakt", url: null },
+    { sort: 5, menu: "footer", visible: true, label: "Služby", page: "#pages:/sluzby", url: null },
+    { sort: 6, menu: "footer", visible: true, label: "Reference", page: "#pages:/reference", url: null },
+    { sort: 7, menu: "footer", visible: true, label: "O mně", page: "#pages:/o-mne", url: null },
+    { sort: 8, menu: "footer", visible: true, label: "Blog", page: "#pages:/blog", url: null },
+    { sort: 9, menu: "footer", visible: true, label: "Kontakt", page: "#pages:/kontakt", url: null },
+    { sort: 10, menu: "footer", visible: true, label: "LinkedIn", page: null, url: LINKEDIN },
+    { sort: 11, menu: "footer", visible: true, label: "Ochrana osobních údajů", page: "#pages:/ochrana-osobnich-udaju", url: null },
   ],
 
   articles: [
     {
       status: "published",
-      title: "Spustili jsme nový web",
-      slug: "spustili-jsme-novy-web",
-      published_at: "2026-11-15T09:00:00.000Z",
-      perex: "Ukázkový článek – blog se plní v administraci v Obsah → Články.",
-      cover: "@hero-home",
+      title: "Co se dá o pozemku zjistit automaticky z veřejných dat",
+      slug: "verejna-geodata-o-pozemku",
+      published_at: "2026-12-07T09:00:00.000Z",
+      perex:
+        "Katastr, výškopis, geologie, záplavová území i srážky – v Česku je spousta veřejných geodat. Jak je aplikace " +
+        "načte, propojí a co si s nimi musí pohlídat.",
+      cover: "@service-gis",
       content: [
-        "Vítejte na webu postaveném na šabloně **Launchpad**.",
+        "Pro hydrogeologickou firmu jsem vyvíjel aplikaci, která z čísla parcely sestaví odborný posudek. Většinu " +
+          "podkladů, které by jinak někdo ručně hledal v mapových portálech, si načte sama z veřejných služeb. " +
+          "Tady je přehled, odkud se data dají vzít.",
         "",
-        "Všechny texty, fotky, stránky i menu se upravují v administraci Directusu. Stránky se skládají " +
-          "z bloků – úvodní fotka, text, čísla, služby, fotodlaždice, kroky, časté dotazy, formulář a další.",
+        "## Katastr a hranice parcely",
+        "",
+        "Výměru, druh pozemku, číslo listu vlastnictví a definiční bod parcely vrací **KN API ČÚZK** (potřebuje " +
+          "přístupový klíč od ČÚZK). Přesnou hranici parcely nabízí prohlížecí služba **RÚIAN**. " +
+          "Aplikace si ověří, že jde o stejné katastrální území a číslo parcely jako v katastru.",
+        "",
+        "## Výškopis DMR5G",
+        "",
+        "Digitální model reliéfu 5. generace je dostupný jako ArcGIS ImageServer. Z něj se dá zjistit nadmořská " +
+          "výška v bodě a ze čtyř okolních výšek (20 m na sever, jih, východ a západ) i sklon a směr spádu terénu.",
+        "",
+        "## Geologie a ochrana přírody",
+        "",
+        "Mapové služby **České geologické služby** obsahují hydrogeologické rajony, sesuvy, důlní díla, poddolovaná " +
+          "území, chráněná ložisková území i evidované vrty a studny. **AOPK ČR** nabízí geomorfologické členění " +
+          "a chráněná území včetně Natury 2000 a památných stromů.",
+        "",
+        "## Voda",
+        "",
+        "Záplavová území, chráněné oblasti přirozené akumulace vod (CHOPAV) a evidované odběry podzemních vod jsou " +
+          "ve službách **ISVS-VODA** a **VÚV TGM**. Povodí a vodní toky z databáze **DIBAVOD** se vyplatí mít " +
+          "uložené přímo v databázi aplikace (PostGIS) – dotaz je pak okamžitý.",
+        "",
+        "## Klima a srážky",
+        "",
+        "Měsíční srážky, teploty a výpar pokrývá reanalýza **ERA5-Land** z Copernicus Climate Data Store. Návrhové " +
+          "srážky pro dimenzování vsakování jsou v normě **ČSN 75 9010** (21 stanic) a v projektu **PERUN** ČHMÚ " +
+          "(164 stanic).",
+        "",
+        "## Celá parcela, ne jeden bod",
+        "",
+        "Střety s ochrannými pásmy, záplavovým územím nebo chráněnými územími je potřeba ověřovat na celé ploše " +
+          "pozemku, ne jen v jeho středu. Okruhy pro hledání studní a odběrů v okolí se měří od hranice parcely.",
+        "",
+        "## Když služba neodpoví",
+        "",
+        "Veřejné mapové služby občas vypadnou. Aplikace se pokusí znovu, a když údaj ani tak nezíská, nesmí si nic " +
+          "domyslet ani napsat „nic nenalezeno“. Místo chybějící hodnoty dá do textu jasnou značku a upozorní " +
+          "na ni – odpovědnost za výsledek tak zůstává u odborníka, který posudek podepisuje.",
       ].join("\n"),
     },
-  ],
-
-  // Ukázka pro klienta jako Koncept – na webu se ukáže, až ho v Obsah → Bannery zveřejní
-  promo_banners: [
     {
-      status: "draft",
-      sort: 1,
-      title: "Konzultace zdarma",
-      text: "Do konce měsíce vám **první konzultaci** uděláme zdarma. Stačí se ozvat přes formulář.",
-      image: "@teaser",
-      button_label: "Domluvit konzultaci",
-      button_url: "/kontakt#formular",
-      layout: "stacked",
-      theme: "light",
-      delay: 2,
-      dismiss_days: 7,
+      status: "published",
+      title: "Jak stavím weby: obsah spravujete sami, o techniku se starám já",
+      slug: "jak-stavim-weby",
+      published_at: "2026-12-08T09:00:00.000Z",
+      perex:
+        "Na čem běží tento web i weby mých klientů – a proč kvůli změně textu nemusíte volat programátora.",
+      cover: "@service-design",
+      content: [
+        "Tenhle web běží na stejném základu jako weby, které dělám pro klienty. Je postavený tak, aby obsah " +
+          "spravoval majitel webu sám a technika fungovala bez starostí.",
+        "",
+        "## Obsah v administraci",
+        "",
+        "Texty, fotky, stránky, menu i články se mění v administraci Directusu. Stránky se skládají z bloků – " +
+          "úvodní fotka, text, čísla, služby, fotodlaždice, kroky, časté dotazy nebo formulář. Novou stránku tak " +
+          "založíte bez programátora.",
+        "",
+        "## Rychlý a bezpečný web",
+        "",
+        "Samotný web je postavený na Next.js. Stránky se posílají už vykreslené, takže se načítají rychle a dobře " +
+          "jim rozumí vyhledávače. Formuláře chrání před spamem Cloudflare Turnstile a server posílá bezpečnostní " +
+          "hlavičky, které brání třeba vložení webu do cizí stránky.",
+        "",
+        "## Testy a nasazení bez ruční práce",
+        "",
+        "Každá změna kódu projde automatickými testy – od jednotlivých komponent po proklikání celého webu " +
+          "v prohlížeči. Teprve potom se sama nasadí na server v České republice.",
+        "",
+        "## Zálohy",
+        "",
+        "Databáze i nahrané fotky se každý den zálohují mimo server a obnova ze zálohy se pravidelně automaticky " +
+          "zkouší. Když se něco pokazí, data jsou v bezpečí.",
+      ].join("\n"),
     },
   ],
 };

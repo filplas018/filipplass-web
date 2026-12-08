@@ -2,7 +2,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import { Section, toneOf } from "./index";
+import { Section } from "./index";
 
 describe("Section", () => {
   it("vykreslí obsah v sekci s kotvou pro odkazy", () => {
@@ -26,17 +26,5 @@ describe("Section", () => {
 
     expect(container.querySelector("section")).not.toHaveAttribute("id");
     expect(screen.getByText("Obsah sekce")).toBeInTheDocument();
-  });
-});
-
-describe("toneOf", () => {
-  it.each([
-    ["dark", "dark"],
-    ["white", "light"],
-    ["surface", "light"],
-    [null, "light"],
-    [undefined, "light"],
-  ] as const)("pozadí %s → nadpisy %s", (background, tone) => {
-    expect(toneOf(background)).toBe(tone);
   });
 });

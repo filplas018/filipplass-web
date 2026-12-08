@@ -8,22 +8,25 @@ type Props = {
   href?: string | null;
 };
 
-// Výzva na konci stránky – pruh v barvě webu.
+// Výzva na konci stránky – zaoblený panel s jemným nádechem barvy webu a mřížkou.
 export function CtaBanner({ title, text, label, href }: Props) {
   return (
-    <section className="bg-white py-24">
+    <section className="py-24 md:py-32">
       <Container>
-        <div data-reveal className="relative overflow-hidden bg-brand-500 px-8 py-14 md:px-16 md:py-20">
-          <div className="relative max-w-2xl">
-            {title && <h2 className="text-3xl font-semibold tracking-tight text-balance text-on-brand md:text-5xl">{title}</h2>}
-            {text && <p className="mt-5 text-lg leading-relaxed text-on-brand/80">{text}</p>}
+        <div
+          data-reveal
+          className="relative isolate overflow-hidden rounded-[2rem] border border-line bg-raised/60 px-8 py-16 md:px-16 md:py-20"
+        >
+          <div aria-hidden="true" className="bg-grid mask-fade-corner absolute inset-0 -z-10" />
+          <div className="max-w-2xl">
+            {title && <h2 className="text-3xl font-semibold tracking-tight text-balance text-fg md:text-5xl md:leading-[1.1]">{title}</h2>}
+            {text && <p className="mt-6 text-lg leading-relaxed text-muted">{text}</p>}
             {label && href && (
-              <ButtonLink href={href} arrow className="mt-8 bg-ink !text-white hover:bg-ink-soft">
+              <ButtonLink href={href} arrow className="mt-10">
                 {label}
               </ButtonLink>
             )}
           </div>
-          <span aria-hidden="true" className="absolute -right-16 -bottom-24 size-80 rounded-full border-[3rem] border-on-brand/10" />
         </div>
       </Container>
     </section>

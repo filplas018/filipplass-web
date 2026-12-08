@@ -168,7 +168,7 @@ describe("PromoBanner", () => {
     renderBanner({ layout: "split", theme: "dark" });
 
     const banner = await dialog();
-    expect(banner.firstElementChild).toHaveClass("md:grid-cols-2", "bg-ink");
+    expect(banner.firstElementChild).toHaveClass("md:grid-cols-2", "bg-deep");
     expect(banner.querySelector("img")).toHaveAttribute("alt", "");
   });
 
@@ -210,6 +210,6 @@ describe("PromoBanner", () => {
 
     await dialog();
     expect(screen.getByRole("heading", { name: BANNER.title })).not.toHaveClass("sr-only");
-    expect(screen.getByRole("link", { name: "Chci slevu" })).toHaveClass("bg-ink");
+    expect(screen.getByRole("link", { name: "Chci slevu" })).toHaveClass("bg-canvas");
   });
 });

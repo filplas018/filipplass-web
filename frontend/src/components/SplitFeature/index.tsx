@@ -10,14 +10,16 @@ type Props = {
   children: ReactNode;
 };
 
-// Fotka a text vedle sebe (blok Fotka a text).
+// Fotka a text vedle sebe (blok Fotka a text) – fotka v zaobleném rámu s jemnou linkou.
 export function SplitFeature({ imageUrl, reverse = false, children }: Props) {
   return (
-    <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+    <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
       {imageUrl && (
-        <div data-reveal className={`relative aspect-4/3 overflow-hidden bg-surface ${reverse ? "lg:order-2" : ""}`}>
-          <Image src={imageUrl} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-          <span aria-hidden="true" className="absolute bottom-0 left-0 h-2 w-1/3 bg-brand-500" />
+        <div
+          data-reveal
+          className={`relative aspect-4/3 overflow-hidden rounded-3xl border border-line bg-raised ${reverse ? "lg:order-2" : ""}`}
+        >
+          <Image src={imageUrl} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover opacity-90" />
         </div>
       )}
       <div data-reveal style={revealDelay(1)}>
