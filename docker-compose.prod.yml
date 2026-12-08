@@ -1,0 +1,39 @@
+# Produkce: docker compose -f docker-compose.yml -f docker-compose.prod.yml …  (deploy/deploy.sh)
+# Image se jen stahují z GHCR (IMAGE_REGISTRY=ghcr.io/<owner>, IMAGE_TAG=sha-<commit> zapisuje
+# deploy.yml do .env) – na serveru se nic nebuildí.
+#
+# mem_limit: server Forpsi (16 GB RAM + 4 GB swap) sdílí víc webů ze šablony (forpsi-proxy README).
+# Limity izolují kontejner, který se utrhne (únik paměti) – OOM killer ukončí proces jen v něm, ostatní
+# kontejnery a weby běží dál. Výchozí odhad – po prvním nasazení ověřit přes `docker stats --no-stream`
+# (spotřeba vs. LIMIT).
+services:
+  frontend:
+    restart: unless-stopped
+    mem_limit: 512m
+  # >>> backend
+
+  backend:
+    restart: unless-stopped
+    mem_limit: 512m
+  # <<< backend
+
+  directus:
+    restart: unless-stopped
+    mem_limit: 1g
+    environment:
+      # Logy jako JSON (docker logs <slug>_directus | jq)
+      LOG_STYLE: raw
+
+  postgres:
+    restart: unless-stopped
+    mem_limit: 1g
+  # >>> backend
+
+  redis:
+    restart: unless-stopped
+    mem_limit: 64m
+  # <<< backend
+
+  backup:
+    restart: unless-stopped
+    mem_limit: 256m

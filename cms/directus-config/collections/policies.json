@@ -1,0 +1,74 @@
+[
+  {
+    "_syncId": "_sync_default_admin_policy",
+    "admin_access": true,
+    "app_access": true,
+    "description": "$t:admin_description",
+    "enforce_tfa": true,
+    "icon": "verified",
+    "ip_access": null,
+    "name": "Administrator",
+    "roles": [
+      {
+        "role": "_sync_default_admin_role",
+        "sort": null,
+        "user": null
+      }
+    ]
+  },
+  {
+    "_syncId": "_sync_default_public_policy",
+    "admin_access": false,
+    "app_access": false,
+    "description": "$t:public_description",
+    "enforce_tfa": false,
+    "icon": "public",
+    "ip_access": null,
+    "name": "$t:public_label",
+    "roles": [
+      {
+        "role": null,
+        "sort": 1,
+        "user": null
+      }
+    ]
+  },
+  {
+    "_syncId": "_sync_web_reader_policy",
+    "admin_access": false,
+    "app_access": false,
+    "description": "Čtení obsahu webu tokenem z Docker sítě (frontend, backend). Veřejná role vidí jen obrázky a videa.",
+    "enforce_tfa": false,
+    "icon": "visibility",
+    "ip_access": [
+      "10.0.0.0/8",
+      "172.16.0.0/12",
+      "192.168.0.0/16"
+    ],
+    "name": "Web – čtení obsahu",
+    "roles": [
+      {
+        "role": "_sync_web_reader_role",
+        "sort": null,
+        "user": null
+      }
+    ]
+  },
+  {
+    "_syncId": "_sync_editor_policy",
+    "admin_access": false,
+    "app_access": true,
+    "description": "Obsah webu, soubory a vlastní profil. Dvoufázové ověření povinné.",
+    "enforce_tfa": true,
+    "icon": "edit_note",
+    "ip_access": null,
+    "name": "Editor – obsah webu",
+    "roles": [
+      {
+        "role": "_sync_editor_role",
+        "sort": null,
+        "user": null
+      }
+    ]
+  }
+]

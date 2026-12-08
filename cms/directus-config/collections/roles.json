@@ -1,0 +1,23 @@
+[
+  {
+    "_syncId": "_sync_default_admin_role",
+    "description": "$t:admin_description",
+    "icon": "verified",
+    "name": "Administrator",
+    "parent": null
+  },
+  {
+    "_syncId": "_sync_web_reader_role",
+    "description": "Server webu (frontend, backend) – jen čtení obsahu, přístup tokenem bez přihlášení (cms/access/web-reader.mjs)",
+    "icon": "travel_explore",
+    "name": "Web – čtení",
+    "parent": null
+  },
+  {
+    "_syncId": "_sync_editor_role",
+    "description": "Klient – úpravy obsahu webu (stránky, menu, články, soubory). Bez nastavení Directusu a schématu.",
+    "icon": "edit_note",
+    "name": "Editor",
+    "parent": null
+  }
+]
