@@ -1,5 +1,7 @@
 import "./globals.css";
 
+import localFont from "next/font/local";
+
 import { ScrollEffects } from "@/components/ScrollEffects";
 import { SentryInit } from "@/components/SentryInit";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -14,6 +16,16 @@ import { getServices } from "@/lib/directus/services";
 import { getSiteSettings } from "@/lib/directus/settings";
 import { getRuntimeEnv } from "@/lib/runtime-env";
 import { buildBusiness } from "@/lib/structured-data";
+
+// Geist a Geist Mono (OFL, soubory v app/fonts) – Next.js je servíruje z vlastní domény, proměnné
+// --font-geist* čte @theme v globals.css
+const geist = localFont({ src: "./fonts/Geist-Variable.woff2", variable: "--font-geist", display: "swap", weight: "100 900" });
+const geistMono = localFont({
+  src: "./fonts/GeistMono-Variable.woff2",
+  variable: "--font-geist-mono",
+  display: "swap",
+  weight: "100 900",
+});
 
 // Animace při scrollu skrývají prvky jen s JavaScriptem a bez „omezit pohyb“ – třídu je nutné nastavit
 // před prvním vykreslením, jinak by obsah nejdřív blikl. Pojistka: když se sledování do 3 s nespustí
@@ -33,7 +45,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
 
   return (
     // suppressHydrationWarning: skript níže přidá <html> třídu reveal-ready ještě před hydratací
-    <html lang="cs" suppressHydrationWarning>
+    <html lang="cs" className={`${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: REVEAL_BOOTSTRAP }} />
         {/* Firma pro vyhledávače: sídlo = první provozovna, jako kontakty v hlavičce */}
@@ -54,8 +66,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <SentryInit dsn={env.SENTRY_DSN} environment={env.SITE_ENV} />
         <SiteHeader
           siteName={settings.site_name}
-          logoUrl={settings.logo}
-          logoInvertedUrl={settings.logo_inverted}
+          // Tmavý web – světlá varianta loga (bez ní běžné logo)
+          logoUrl={settings.logo_inverted ?? settings.logo}
           links={menus.header}
           ctaLabel={settings.header_cta_label ?? null}
           ctaUrl={settings.header_cta_url ?? null}
