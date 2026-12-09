@@ -16,7 +16,8 @@ Actions.
 Výchozí obsah (`cms/seed/content.mjs`): úvod, služby (aplikace na míru, digitalizace, automatizace, weby,
 integrace, mapy a geodata, provoz), reference (VRT-TECH, generátor hydrogeologických posudků, JAVIM,
 Truhlářství Coufal), o mně, kontakt, blog a ochrana osobních údajů. Nahraje se při prvním nasazení do
-prázdného CMS, potom se mění už jen v administraci.
+prázdného CMS, potom se mění už jen v administraci. SEO pole a popisy obrázků seed doplňuje při každém
+nasazení, pokud jsou prázdná (Obsah webu v Directusu).
 
 ---
 
@@ -117,7 +118,7 @@ lokálně neběží; když ho potřebuješ, spusť `docker compose --profile bac
 | `make types` | přegeneruje typy do `frontend/src/generated/` (CMS vyžaduje běžící Directus) |
 | `make migration m="popis"` / `make migrate` | (B) nová Alembic migrace z modelů / `alembic upgrade head` |
 | `make cms-pull` / `make cms-push` | stav Directusu do `cms/directus-config` / z něj do lokálního Directusu |
-| `make cms-seed` | výchozí obsah do prázdného Directusu (existující obsah nepřepíše) |
+| `make cms-seed` | výchozí obsah do prázdného Directusu (existující obsah nepřepíše, jen doplní prázdná SEO pole a popisy obrázků) |
 | `make caddy-snippet` | Caddy blok pro `forpsi-proxy` vyplněný z `.env` (při `SITE_ENV=local` i Mailpit) |
 | `make github-settings` | auto-merge a ruleset `main` s povinnými kontrolami (gh CLI, admin repozitáře) |
 | `make init BACKEND=yes\|no` | založení projektu ze šablony, jen v repozitáři šablony |
@@ -197,6 +198,12 @@ Komponenty jsou v `frontend/src/features/page-builder/blocks/`.
   `make cms-seed`, E2E i `deploy.sh`, úpravy klienta tedy nikdy nepřepíše. Bloky dostanou v seedu
   pořadí (`pages_blocks.sort`). Bez něj by Directus vracel bloky v pořadí uložení a úprava bloku
   by ho mohla přesunout na konec stránky.
+- **SEO a popisy obrázků** doplní seed při každém běhu i do už naplněného Directusu (`fillSeo`):
+  SEO titulek, popis a obrázek stránek (podle adresy), SEO popis služeb (podle slugu), výchozí popis
+  a obrázek v Nastavení webu a název a popis souborů z `images` v `content.mjs` (podle názvu souboru).
+  Zapíše jen pole, které je prázdné nebo obsahuje text dřívějšího seedu (`outdatedSeo`, u souborů
+  název rovný klíči). Vlastní text z administrace zůstane; pole vymazané v administraci se při
+  dalším nasazení doplní znovu.
 
 ---
 
@@ -368,11 +375,18 @@ Caddy z `forpsi-proxy` směruje provoz na kontejnery podle jejich **DNS jména v
 - **Metadata:** stránky z CMS, služby i články mají `generateMetadata()`: title, description,
   kanonickou URL bez `www`, Open Graph a Twitter Card. Výchozí popis a obrázek bere z Nastavení webu.
 - **`sitemap.ts`** se generuje z publikovaných položek Directusu.
-- **Strukturovaná data (JSON-LD, `lib/structured-data.ts`):** layout vloží firmu (`BUSINESS_TYPE`,
-  výchozí `LocalBusiness`, `@id` `<SITE_URL>/#firma`) z Nastavení webu. Přidá první provozovnu
-  (adresa, kontakty, otevírací doba ve tvaru „Pondělí – Pátek“ + „9:00 – 17:00“, jiné řádky se
-  vynechají), IČO a DIČ z povinných údajů a seznam služeb. Stránka služby přidá `Service` s firmou
-  jako poskytovatelem. Výsledek ověří [Rich Results Test](https://search.google.com/test/rich-results).
+- **Strukturovaná data (JSON-LD, `lib/structured-data.ts`):**
+  - Layout vloží firmu (`BUSINESS_TYPE`, výchozí `LocalBusiness`, `@id` `<SITE_URL>/#firma`)
+    z Nastavení webu: první provozovna (adresa, kontakty, otevírací doba ve tvaru „Pondělí – Pátek“ +
+    „9:00 – 17:00“, jiné řádky se vynechají), IČO a DIČ z povinných údajů, seznam služeb a `sameAs`
+    z odkazů v menu na sociální sítě (LinkedIn, Facebook, Instagram, X, YouTube, GitHub, TikTok).
+    Vedle firmy je `WebSite` s firmou jako vydavatelem.
+  - Stránka služby přidá `Service` s firmou jako poskytovatelem, článek `BlogPosting` (perex,
+    obálka, datum vydání a úpravy, firma jako autor i vydavatel).
+  - Stránky z CMS kromě úvodní, služby i články mají `BreadcrumbList`: nadřazené publikované
+    stránky podle adresy (`/sluzby/automatizace` → Úvod → Služby → Automatizace), adresa bez stránky
+    v CMS se vynechá.
+  - Výsledek ověří [Rich Results Test](https://search.google.com/test/rich-results).
 - **Indexace podle `SITE_ENV`** (`production` | `staging` | `local`, běhová proměnná):
   - `production`: `robots.txt` s `Allow: /`.
   - Jinak `Disallow: /` a hlavička `X-Robots-Tag: noindex, nofollow` ze `src/proxy.ts`

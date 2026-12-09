@@ -1,5 +1,6 @@
 // Výchozí obsah webu filipplass.cz (cms/seed/seed.mjs ho nahraje do prázdného Directusu). Po prvním
-// nahrání se obsah mění už jen v administraci – tento soubor se pak nepoužije.
+// nahrání se obsah mění už jen v administraci – tento soubor se pak nepoužije. Výjimkou jsou SEO pole
+// (stránky, služby, Nastavení webu) a popisy obrázků: prázdná nebo s textem z outdatedSeo seed doplní při každém běhu.
 // "@klíč" = obrázek cms/seed/images/<klíč>.(jpg|svg), seed ho nahraje a nahradí ID souboru.
 // "#locations:<název>" / "#pages:<adresa>" = ID už vytvořené provozovny / stránky (vazba M2O).
 // Kolekce se vytváří v pořadí tohoto souboru – odkazovaná kolekce musí být výš.
@@ -25,6 +26,113 @@ const LEGAL_TEXT =
 
 // Blok stránky: { collection: "block_…", item: { pole bloku } }
 const block = (collection, item) => ({ collection, item });
+
+// Název a popis obrázků v Knihovně souborů Directusu (klíč = soubor v cms/seed/images bez přípony)
+export const images = {
+  logo: { title: "Logo Filip Plass", description: "Logo Filip Plass – software na míru" },
+  "logo-inverted": { title: "Logo Filip Plass (světlé)", description: "Světlé logo Filip Plass pro tmavé pozadí" },
+  "hero-home": {
+    title: "Notebook se zdrojovým kódem na pracovním stole",
+    description: "Notebook s otevřeným zdrojovým kódem na bílém pracovním stole u okna",
+  },
+  "hero-services": {
+    title: "Notebook a káva na dřevěném stole",
+    description: "Notebook, šálek kávy, tužky a lepicí papírky na světlém dřevěném stole – pohled shora",
+  },
+  "hero-about": {
+    title: "Zdrojový kód na tmavé obrazovce",
+    description: "Detail zdrojového kódu aplikace ve Flutteru na tmavé obrazovce editoru",
+  },
+  "hero-contact": {
+    title: "Ještěd při západu slunce",
+    description: "Silueta Ještědu nad Libercem při západu slunce s oranžovými mraky",
+  },
+  "location-liberec": {
+    title: "Ještěd v mracích",
+    description: "Vrchol Ještědu s vysílačem v mracích nad lesy u Liberce",
+  },
+  "about-desk": {
+    title: "Pracovní stůl s monitorem v tmavé místnosti",
+    description: "Výškově nastavitelný pracovní stůl s monitorem, klávesnicí a rostlinou v tmavé místnosti",
+  },
+  "custom-workspace": {
+    title: "Notebook se zdrojovým kódem a zápisník",
+    description: "Notebook se zdrojovým kódem, zápisník, telefon a hrnek na dřevěném stole",
+  },
+  "feature-workspace": {
+    title: "Notebook na dřevěném stole",
+    description: "Notebook, reproduktor a rostlina v květináči na světlém dřevěném stole u bílé zdi",
+  },
+  embedded: {
+    title: "Raspberry Pi",
+    description: "Jednodeskový počítač Raspberry Pi na tmavém stole",
+  },
+  "tile-small-business": {
+    title: "Výloha malého obchodu",
+    description: "Výloha obchodu se svítidly a jízdní kolo zaparkované před vchodem",
+  },
+  "tile-companies": {
+    title: "Regály ve skladu",
+    description: "Dlouhá ulička mezi vysokými regály s krabicemi ve velkém skladu",
+  },
+  "tile-cooperation": {
+    title: "Plánovací diář a káva",
+    description: "Otevřený měsíční plánovací diář a hrnek kávy na bílém stole",
+  },
+  "project-vrttech": {
+    title: "Vrtná souprava v noci",
+    description: "Osvětlená vrtná souprava při práci v noci na okraji lesa",
+  },
+  "project-isgetera": {
+    title: "Topografická mapa s vrstevnicemi",
+    description: "Výřez topografické mapy s vrstevnicemi a výškovými kótami",
+  },
+  "project-javim": {
+    title: "Web JAVIM – elektro materiál",
+    description: "Úvodní stránka webu JAVIM s nabídkou elektro materiálu v Tyršově ulici",
+  },
+  "project-coufal": {
+    title: "Web Truhlářství Coufal – kuchyně a nábytek na míru",
+    description: "Úvodní stránka webu Truhlářství Coufal s fotkou kuchyně na míru",
+  },
+  "service-apps": {
+    title: "Aplikace s grafy na notebooku",
+    description: "Notebook s webovou aplikací – přehled čísel a sloupcové grafy",
+  },
+  "service-digitalization": {
+    title: "Hromady papírových dokumentů",
+    description: "Vysoké stohy papírových dokumentů a složek v kanceláři",
+  },
+  "service-automation": {
+    title: "Průmyslový robot ve výrobě",
+    description: "Modré robotické rameno na automatizované výrobní lince v továrně",
+  },
+  "service-design": {
+    title: "Návrh webu tužkou na papíře",
+    description: "Červená tužka na čtverečkovaném papíře s ručně kreslenými návrhy obrazovek webu",
+  },
+  "service-integration": {
+    title: "Síťové kabely v patch panelu",
+    description: "Detail síťových kabelů zapojených do očíslovaného patch panelu",
+  },
+  "service-gis": {
+    title: "Letecký pohled na pole a cesty",
+    description: "Letecký pohled na zemědělská pole rozdělená křižovatkou polních cest",
+  },
+  "service-support": {
+    title: "Notebook a šálek kávy",
+    description: "Notebook, šálek černé kávy, tužky a lepicí papírek na světlém dřevěném stole",
+  },
+};
+
+// Krátké SEO popisy stránek z dřívějšího seedu: seed je nahradí aktuálními stejně jako prázdné pole
+export const outdatedSeo = [
+  "Aplikace na míru, digitalizace, automatizace, webové stránky, integrace a provoz – služby Filipa Plasse.",
+  "Bc. Filip Plass – softwarový vývojář z Liberce: zkušenosti, vzdělání a technologie.",
+  "Kontakt na Filipa Plasse – softwarového vývojáře z Liberce. Telefon, e-mail a formulář.",
+  "Postřehy z vývoje softwaru, digitalizace a automatizace.",
+  "Jak zpracovávám osobní údaje z kontaktního formuláře.",
+];
 
 export const singletons = {
   site_settings: {
@@ -301,8 +409,11 @@ export const collections = {
       status: "published",
       title: "Úvod",
       permalink: "/",
-      seo_title: null,
-      seo_description: null,
+      seo_title: "Software na míru, digitalizace a automatizace",
+      seo_description:
+        "Filip Plass, softwarový vývojář z Liberce: aplikace na míru, digitalizace a automatizace firemních " +
+        "procesů, napojení systémů, geodata i webové stránky.",
+      seo_image: "@hero-home",
       blocks: [
         block("block_hero", {
           title: "Software na míru, který vám ušetří čas",
@@ -406,9 +517,11 @@ export const collections = {
       status: "published",
       title: "Služby",
       permalink: "/sluzby",
-      seo_title: null,
+      seo_title: "Služby – aplikace, digitalizace, automatizace a weby",
       seo_description:
-        "Aplikace na míru, digitalizace, automatizace, webové stránky, integrace a provoz – služby Filipa Plasse.",
+        "Aplikace na míru, digitalizace, automatizace, webové stránky, napojení systémů, geodata a provoz – " +
+        "služby Filipa Plasse od konzultace po podporu.",
+      seo_image: "@hero-services",
       blocks: [
         block("block_hero", {
           title: "Služby",
@@ -509,9 +622,10 @@ export const collections = {
       status: "published",
       title: "Reference",
       permalink: "/reference",
-      seo_title: null,
+      seo_title: "Reference – realizované projekty",
       seo_description:
         "Reference Filipa Plasse: systém pro řízení zakázek VRT-TECH, generátor hydrogeologických posudků nad veřejnými geodaty a weby JAVIM a Truhlářství Coufal.",
+      seo_image: "@project-vrttech",
       blocks: [
         block("block_hero", {
           title: "Reference",
@@ -589,8 +703,11 @@ export const collections = {
       status: "published",
       title: "O mně",
       permalink: "/o-mne",
-      seo_title: null,
-      seo_description: "Bc. Filip Plass – softwarový vývojář z Liberce: zkušenosti, vzdělání a technologie.",
+      seo_title: "O mně – softwarový vývojář z Liberce",
+      seo_description:
+        "Bc. Filip Plass – softwarový vývojář z Liberce. Zkušenosti z vývoje firemních aplikací, vzdělání " +
+        "a technologie, se kterými pracuji.",
+      seo_image: "@hero-about",
       blocks: [
         block("block_hero", {
           title: "O mně",
@@ -669,8 +786,11 @@ export const collections = {
       status: "published",
       title: "Kontakt",
       permalink: "/kontakt",
-      seo_title: null,
-      seo_description: "Kontakt na Filipa Plasse – softwarového vývojáře z Liberce. Telefon, e-mail a formulář.",
+      seo_title: "Kontakt – napište nebo zavolejte",
+      seo_description:
+        "Kontakt na Filipa Plasse – softwarového vývojáře z Liberce. Telefon, e-mail a formulář; pracuji na " +
+        "dálku po celé ČR.",
+      seo_image: "@hero-contact",
       blocks: [
         block("block_hero", {
           title: "Kontakt",
@@ -730,8 +850,11 @@ export const collections = {
       status: "published",
       title: "Blog",
       permalink: "/blog",
-      seo_title: null,
-      seo_description: "Postřehy z vývoje softwaru, digitalizace a automatizace.",
+      seo_title: "Blog o vývoji softwaru a digitalizaci",
+      seo_description:
+        "Blog Filipa Plasse: postřehy z vývoje softwaru, digitalizace a automatizace firemních procesů, " +
+        "geodata a weby.",
+      seo_image: "@feature-workspace",
       blocks: [
         block("block_hero", {
           title: "Blog",
@@ -748,8 +871,11 @@ export const collections = {
       status: "published",
       title: "Ochrana osobních údajů",
       permalink: "/ochrana-osobnich-udaju",
-      seo_title: null,
-      seo_description: "Jak zpracovávám osobní údaje z kontaktního formuláře.",
+      seo_title: "Ochrana osobních údajů",
+      seo_description:
+        "Jak Filip Plass zpracovává osobní údaje z kontaktního formuláře: účel, právní základ, doba uložení " +
+        "a vaše práva.",
+      seo_image: "@hero-home",
       blocks: [
         block("block_text", {
           eyebrow: null,

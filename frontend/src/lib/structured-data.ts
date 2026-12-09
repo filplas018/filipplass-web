@@ -1,6 +1,7 @@
-// Strukturovaná data schema.org (JSON-LD) o firmě a jejích službách – vyhledávač z nich bere název,
-// adresu, kontakty, otevírací dobu a nabídku bez odhadování z textu stránky. Všechno z CMS: Nastavení
-// webu (název, popis, logo, povinné údaje), první provozovna (adresa, kontakty, otevírací doba) a služby.
+// Strukturovaná data schema.org (JSON-LD) o firmě, webu, službách a článcích – vyhledávač z nich bere
+// název, adresu, kontakty, otevírací dobu, nabídku, drobečkovou navigaci a údaje článku bez odhadování
+// z textu stránky. Všechno z CMS: Nastavení webu (název, popis, logo, povinné údaje), první provozovna
+// (adresa, kontakty, otevírací doba), služby, menu (profily na sociálních sítích), stránky a články.
 // Prázdné údaje se vynechají.
 
 import type { LocationItem } from "./directus/collections";
@@ -39,9 +40,35 @@ const POSTAL_CITY = /^(\d{3}\s?\d{2})\s+(.+)$/;
 const COMPANY_ID = /(?<!\p{L})IČO?\s*:?\s*(\d{8})\b/u;
 const VAT_ID = /DIČ\s*:?\s*([A-Z]{2}\d{8,10})\b/;
 
-/** Kotva firmy v grafu – služby na ni odkazují jako na poskytovatele. */
+// Profily firmy na sociálních sítích (sameAs) – odkazy z menu na tyto domény
+const PROFILE_HOSTS = [
+  "linkedin.com",
+  "facebook.com",
+  "instagram.com",
+  "x.com",
+  "twitter.com",
+  "youtube.com",
+  "github.com",
+  "tiktok.com",
+];
+const LANGUAGE = "cs-CZ";
+
+/** Kotva firmy v grafu – služby, web a články na ni odkazují jako na poskytovatele / vydavatele. */
 export function businessId(siteUrl: string): string {
   return `${siteUrl}/#firma`;
+}
+
+/** Odkazy z menu, které vedou na profil na sociální síti (LinkedIn, Facebook …), bez duplicit. */
+export function profileLinks(hrefs: string[]): string[] {
+  const profiles = hrefs.filter((href) => {
+    // Odkaz na stránku webu („/kontakt“) není absolutní URL
+    if (!URL.canParse(href)) {
+      return false;
+    }
+    const host = new URL(href).hostname.replace(/^www\./, "");
+    return PROFILE_HOSTS.some((profileHost) => host === profileHost || host.endsWith(`.${profileHost}`));
+  });
+  return [...new Set(profiles)];
 }
 
 // „Pondělí – Pátek“, „Po–Pá“, „Po, St, Pá“ → dny v angličtině podle schema.org; jinak null
@@ -112,6 +139,8 @@ export type BusinessInput = {
   legalText?: string | null;
   location?: LocationItem | null;
   services: { title: string; slug: string }[];
+  /** Profily na sociálních sítích (`profileLinks`). */
+  profiles?: string[];
 };
 
 export function buildBusiness(input: BusinessInput): JsonLd {
@@ -131,6 +160,7 @@ export function buildBusiness(input: BusinessInput): JsonLd {
     address: location ? postalAddress(location) : undefined,
     openingHoursSpecification: hours.length > 0 ? hours : undefined,
     ...companyIds(input.legalText),
+    sameAs: input.profiles?.length ? input.profiles : undefined,
     hasOfferCatalog:
       services.length > 0
         ? {
@@ -162,6 +192,77 @@ export function buildService(input: ServiceInput): JsonLd {
     url: `${input.siteUrl}/sluzby/${input.slug}`,
     image: input.image || undefined,
     provider: { "@id": businessId(input.siteUrl) },
+  };
+}
+
+export type WebSiteInput = {
+  siteUrl: string;
+  name: string;
+  description?: string | null;
+};
+
+/** Web jako celek – vydává ho firma z layoutu (`@id`). */
+export function buildWebSite(input: WebSiteInput): JsonLd {
+  return {
+    "@context": CONTEXT,
+    "@type": "WebSite",
+    "@id": `${input.siteUrl}/#web`,
+    name: input.name,
+    description: input.description || undefined,
+    url: `${input.siteUrl}/`,
+    inLanguage: LANGUAGE,
+    publisher: { "@id": businessId(input.siteUrl) },
+  };
+}
+
+export type Breadcrumb = { name: string; path: string };
+
+/** Drobečková navigace od úvodní stránky po aktuální (cesty od kořene webu). */
+export function buildBreadcrumbs(siteUrl: string, trail: Breadcrumb[]): JsonLd {
+  return {
+    "@context": CONTEXT,
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map((crumb, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: crumb.name,
+      item: new URL(crumb.path, siteUrl).toString(),
+    })),
+  };
+}
+
+export type ArticleInput = {
+  siteUrl: string;
+  /** Název webu z Nastavení webu – autor a vydavatel článku. */
+  siteName: string;
+  title: string;
+  slug: string;
+  description?: string | null;
+  image?: string | null;
+  publishedTime?: string | null;
+  modifiedTime?: string | null;
+};
+
+/**
+ * Článek blogu. Autor a vydavatel je firma: s `@id` ji vyhledávač spojí s firmou z layoutu, název
+ * a adresa jsou tu i tak, protože je Google u autora vyžaduje.
+ */
+export function buildArticle(input: ArticleInput): JsonLd {
+  const url = `${input.siteUrl}/blog/${input.slug}`;
+  const business = { "@type": BUSINESS_TYPE, "@id": businessId(input.siteUrl), name: input.siteName, url: `${input.siteUrl}/` };
+  return {
+    "@context": CONTEXT,
+    "@type": "BlogPosting",
+    headline: input.title,
+    description: input.description || undefined,
+    image: input.image || undefined,
+    datePublished: input.publishedTime || undefined,
+    dateModified: input.modifiedTime || input.publishedTime || undefined,
+    url,
+    mainEntityOfPage: url,
+    inLanguage: LANGUAGE,
+    author: business,
+    publisher: business,
   };
 }
 
