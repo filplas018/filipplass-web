@@ -12,8 +12,12 @@ test.describe("obsah z Directusu", () => {
     await expect(page.getByRole("link", { name: /Aplikace na míru/ }).first()).toHaveAttribute("href", "/sluzby/aplikace-na-miru");
     await expect(page.getByRole("heading", { level: 3, name: "Velké projekty" })).toBeVisible();
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", BASE_URL);
-    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "Filip Plass");
-    // Výchozí obrázek pro sdílení z Nastavení webu
+    // SEO titulek úvodní stránky z CMS + název webu
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+      "content",
+      "Software na míru, digitalizace a automatizace | Filip Plass",
+    );
+    // SEO obrázek stránky z CMS
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/assets\//);
     // Strukturovaná data o firmě z Nastavení webu a první provozovny
     const [business] = await jsonLd(page);
