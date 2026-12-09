@@ -38,6 +38,13 @@ export function loadGtm(gtmId: string): void {
   document.head.appendChild(script);
 }
 
+// Událost pro GTM (spouštěč „Vlastní událost“). Bez souhlasu GTM neběží a událost zůstane jen v poli
+// na stránce; udělí-li návštěvník souhlas později na téže stránce, GTM ji po načtení zpracuje.
+export function pushEvent(event: string): void {
+  window.dataLayer ??= [];
+  window.dataLayer.push({ event });
+}
+
 // Cookies značek Google (Analytics: _ga, _ga_<ID>, _gid, _gat…; Ads: _gcl_au, _gcl_aw, _gac_…)
 const TRACKING_COOKIE = /^(_ga|_gid|_gat|_gcl_|_gac_)/;
 

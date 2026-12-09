@@ -89,7 +89,8 @@ describe("ContactForm", () => {
     );
   });
 
-  it("úspěšné odeslání pošle provozovnu a oříznuté hodnoty, vyčistí formulář a poděkuje", async () => {
+  it("úspěšné odeslání pošle provozovnu a oříznuté hodnoty, vyčistí formulář, poděkuje a ohlásí konverzi", async () => {
+    delete window.dataLayer;
     const fetchMock = stubFetch(() => Response.json({ status: "ok" }));
     render(<ContactForm locationId={1} />);
 
@@ -112,6 +113,7 @@ describe("ContactForm", () => {
     });
     expect(screen.getByLabelText("Jméno")).toHaveValue("");
     expect(screen.getByLabelText("Telefon (nepovinné)")).toHaveValue("");
+    expect(window.dataLayer).toEqual([{ event: "generate_lead" }]);
   });
 
   it("dva formuláře na stránce mají vlastní pole a každý odešle svou provozovnu", async () => {
@@ -182,7 +184,8 @@ describe("ContactForm", () => {
     expect(screen.getByLabelText("Jméno")).toHaveValue("Jana Nováková");
   });
 
-  it("chyba serveru nabídne opakování", async () => {
+  it("chyba serveru nabídne opakování a konverzi neohlásí", async () => {
+    delete window.dataLayer;
     stubFetch(() => new Response("boom", { status: 500 }));
     render(<ContactForm locationId={1} />);
     await fillValidForm();
@@ -190,6 +193,7 @@ describe("ContactForm", () => {
     await userEvent.click(screen.getByRole("button", { name: "Odeslat zprávu" }));
 
     expect(await screen.findByRole("alert")).toHaveTextContent("nepodařilo odeslat");
+    expect(window.dataLayer).toBeUndefined();
   });
 
   it("honeypot je skrytý přes CSS, mimo tabulátor a čtečky – a vyplněný se odešle beze změny", async () => {

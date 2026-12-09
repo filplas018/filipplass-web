@@ -432,6 +432,9 @@ Cookies a podobná úložiště, která nejsou nezbytná pro provoz, smí web po
   consent“ (`analytics_storage` nebo `ad_storage`), jinak se spustí po jakémkoli souhlasu. Jiný
   poskytovatel než Google znamená doplnit jeho cookies do `TRACKING_COOKIE` (`gtag.ts`), do popisu
   kategorií v liště a do `COOKIES` v `CookiePolicy`.
+- **Konverze:** po úspěšném odeslání kontaktního formuláře web vloží do `dataLayer` událost
+  `generate_lead`. V GTM na ni stačí spouštěč „Vlastní událost“ (GA4 událost, konverze Google Ads).
+  Bez souhlasu GTM neběží a událost nikam neodejde.
 - **Zpracování dat:**
   - IP adresy odesílatelů formulářů se neukládají; rate limit pracuje s HMAC (kap. 1).
   - Zprávy z formulářů (`app.contact_submissions`, jen s backendem) maže backend po 3 letech
