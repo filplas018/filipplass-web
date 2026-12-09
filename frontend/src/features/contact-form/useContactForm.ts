@@ -3,6 +3,8 @@
 import { type FormEvent, useState } from "react";
 import { z } from "zod";
 
+import { pushEvent } from "@/features/cookie-consent/gtag";
+
 import { submitContact } from "./api";
 import { type ContactField, type ContactFormValues, contactSchema } from "./schema";
 
@@ -64,6 +66,8 @@ export function useContactForm(locationId: number | null, verification: Verifica
     verification.reset();
     if (result === "success") {
       setValues(emptyValues(locationId));
+      // Konverze pro GA4 / Google Ads: v GTM spouštěč Vlastní událost „generate_lead“
+      pushEvent("generate_lead");
     }
     setStatus(result);
   }
