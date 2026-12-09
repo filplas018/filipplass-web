@@ -18,6 +18,7 @@ import type {
   Page as RawPage,
 } from "@/generated/directus";
 
+import type { Breadcrumb } from "../structured-data";
 import { getRuntimeEnv } from "../runtime-env";
 import { fileUrl, type FileReference, withImageUrls, type WithImageUrls } from "./assets";
 import { fetchItems } from "./client";
@@ -198,4 +199,31 @@ export async function getPageByPermalink(permalink: string): Promise<Page | null
 export async function getPagePermalinks(): Promise<{ permalink: string }[]> {
   const env = await getRuntimeEnv();
   return fetchItems(env.DIRECTUS_INTERNAL_URL, "pages", { fields: "permalink", ...PUBLISHED, sort: "sort,id", limit: "-1" });
+}
+
+/**
+ * Drobečková navigace k adrese: nadřazené publikované stránky z CMS od úvodní (`/sluzby/automatizace`
+ * → „/“, „/sluzby“) a nakonec stránka sama. Nadřazená adresa bez stránky v CMS se vynechá. Úvodní
+ * stránka navigaci nemá (prázdné pole).
+ */
+export async function getBreadcrumbTrail(path: string, title: string): Promise<Breadcrumb[]> {
+  const segments = path.split("/").filter(Boolean);
+  if (segments.length === 0) {
+    return [];
+  }
+  const parents = segments.map((_, index) => `/${segments.slice(0, index).join("/")}`);
+  const env = await getRuntimeEnv();
+  const pages = await fetchItems<Pick<RawPage, "title" | "permalink">>(env.DIRECTUS_INTERNAL_URL, "pages", {
+    fields: "title,permalink",
+    ...PUBLISHED,
+    // Adresa stránky čárku obsahovat nemůže (PERMALINK_PATTERN)
+    "filter[permalink][_in]": parents.join(","),
+    limit: "-1",
+  });
+  const titles = new Map(pages.map((page) => [page.permalink, page.title]));
+  const trail = parents.flatMap((parent) => {
+    const name = titles.get(parent);
+    return name ? [{ name, path: parent }] : [];
+  });
+  return [...trail, { name: title, path }];
 }

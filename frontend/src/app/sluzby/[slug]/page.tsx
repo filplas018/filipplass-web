@@ -12,11 +12,12 @@ import { Markdown } from "@/components/Markdown";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ServiceGrid } from "@/components/ServiceGrid";
 import { StructuredData } from "@/components/StructuredData";
+import { getBreadcrumbTrail } from "@/lib/directus/pages";
 import { getServiceBySlug, getServices } from "@/lib/directus/services";
 import { getSiteSettings } from "@/lib/directus/settings";
 import { pageMetadata } from "@/lib/page-metadata";
 import { getRuntimeEnv } from "@/lib/runtime-env";
-import { buildService } from "@/lib/structured-data";
+import { buildBreadcrumbs, buildService } from "@/lib/structured-data";
 
 export async function generateMetadata({ params }: PageProps<"/sluzby/[slug]">): Promise<Metadata> {
   const { slug } = await params;
@@ -46,6 +47,7 @@ export default async function ServicePage({ params }: PageProps<"/sluzby/[slug]"
     notFound();
   }
   const otherServices = services.filter((item) => item.id !== service.id);
+  const breadcrumbs = await getBreadcrumbTrail(`/sluzby/${service.slug}`, service.title);
 
   return (
     <>
@@ -58,6 +60,7 @@ export default async function ServicePage({ params }: PageProps<"/sluzby/[slug]"
           image: service.image,
         })}
       />
+      {breadcrumbs.length > 1 && <StructuredData data={buildBreadcrumbs(env.SITE_URL, breadcrumbs)} />}
       <Hero
         title={service.title}
         text={service.intro || service.summary}

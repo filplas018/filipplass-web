@@ -375,11 +375,18 @@ Caddy z `forpsi-proxy` směruje provoz na kontejnery podle jejich **DNS jména v
 - **Metadata:** stránky z CMS, služby i články mají `generateMetadata()`: title, description,
   kanonickou URL bez `www`, Open Graph a Twitter Card. Výchozí popis a obrázek bere z Nastavení webu.
 - **`sitemap.ts`** se generuje z publikovaných položek Directusu.
-- **Strukturovaná data (JSON-LD, `lib/structured-data.ts`):** layout vloží firmu (`BUSINESS_TYPE`,
-  výchozí `LocalBusiness`, `@id` `<SITE_URL>/#firma`) z Nastavení webu. Přidá první provozovnu
-  (adresa, kontakty, otevírací doba ve tvaru „Pondělí – Pátek“ + „9:00 – 17:00“, jiné řádky se
-  vynechají), IČO a DIČ z povinných údajů a seznam služeb. Stránka služby přidá `Service` s firmou
-  jako poskytovatelem. Výsledek ověří [Rich Results Test](https://search.google.com/test/rich-results).
+- **Strukturovaná data (JSON-LD, `lib/structured-data.ts`):**
+  - Layout vloží firmu (`BUSINESS_TYPE`, výchozí `LocalBusiness`, `@id` `<SITE_URL>/#firma`)
+    z Nastavení webu: první provozovna (adresa, kontakty, otevírací doba ve tvaru „Pondělí – Pátek“ +
+    „9:00 – 17:00“, jiné řádky se vynechají), IČO a DIČ z povinných údajů, seznam služeb a `sameAs`
+    z odkazů v menu na sociální sítě (LinkedIn, Facebook, Instagram, X, YouTube, GitHub, TikTok).
+    Vedle firmy je `WebSite` s firmou jako vydavatelem.
+  - Stránka služby přidá `Service` s firmou jako poskytovatelem, článek `BlogPosting` (perex,
+    obálka, datum vydání a úpravy, firma jako autor i vydavatel).
+  - Stránky z CMS kromě úvodní, služby i články mají `BreadcrumbList`: nadřazené publikované
+    stránky podle adresy (`/sluzby/automatizace` → Úvod → Služby → Automatizace), adresa bez stránky
+    v CMS se vynechá.
+  - Výsledek ověří [Rich Results Test](https://search.google.com/test/rich-results).
 - **Indexace podle `SITE_ENV`** (`production` | `staging` | `local`, běhová proměnná):
   - `production`: `robots.txt` s `Allow: /`.
   - Jinak `Disallow: /` a hlavička `X-Robots-Tag: noindex, nofollow` ze `src/proxy.ts`

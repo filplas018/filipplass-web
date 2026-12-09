@@ -15,7 +15,7 @@ import { getActivePromoBanner } from "@/lib/directus/promo-banner";
 import { getServices } from "@/lib/directus/services";
 import { getSiteSettings } from "@/lib/directus/settings";
 import { getRuntimeEnv } from "@/lib/runtime-env";
-import { buildBusiness } from "@/lib/structured-data";
+import { buildBusiness, buildWebSite, profileLinks } from "@/lib/structured-data";
 
 // Geist a Geist Mono (OFL, soubory v app/fonts) – Next.js je servíruje z vlastní domény, proměnné
 // --font-geist* čte @theme v globals.css
@@ -48,7 +48,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="cs" className={`${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: REVEAL_BOOTSTRAP }} />
-        {/* Firma pro vyhledávače: sídlo = první provozovna, jako kontakty v hlavičce */}
+        {/* Firma pro vyhledávače: sídlo = první provozovna, jako kontakty v hlavičce; profily z menu */}
         <StructuredData
           data={buildBusiness({
             siteUrl: env.SITE_URL,
@@ -59,7 +59,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             legalText: settings.legal_text,
             location: locations[0],
             services,
+            profiles: profileLinks([...menus.header, ...menus.footer].map((link) => link.href)),
           })}
+        />
+        <StructuredData
+          data={buildWebSite({ siteUrl: env.SITE_URL, name: settings.site_name, description: settings.seo_description })}
         />
       </head>
       <body className="flex min-h-screen flex-col">

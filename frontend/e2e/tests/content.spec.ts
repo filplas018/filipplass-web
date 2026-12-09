@@ -20,7 +20,7 @@ test.describe("obsah z Directusu", () => {
     // SEO obrázek stránky z CMS
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/assets\//);
     // Strukturovaná data o firmě z Nastavení webu a první provozovny
-    const [business] = await jsonLd(page);
+    const [business, website] = await jsonLd(page);
     expect(business).toMatchObject({
       "@type": "LocalBusiness",
       "@id": `${BASE_URL}/#firma`,
@@ -29,7 +29,12 @@ test.describe("obsah z Directusu", () => {
       address: { addressLocality: "Liberec", addressCountry: "CZ" },
       // IČO z povinných údajů v Nastavení webu
       identifier: { "@type": "PropertyValue", propertyID: "IČO", value: "17384451" },
+      // Profil z odkazu v patičce
+      sameAs: ["https://www.linkedin.com/in/filip-plass-5167b0241/"],
     });
+    expect(website).toMatchObject({ "@type": "WebSite", url: `${BASE_URL}/`, publisher: { "@id": `${BASE_URL}/#firma` } });
+    // Úvodní stránka drobečkovou navigaci nemá
+    expect(await jsonLd(page)).not.toContainEqual(expect.objectContaining({ "@type": "BreadcrumbList" }));
   });
 
   test("hlavička: logo z CMS a odkaz na aktuální stránku", async ({ page }) => {
@@ -55,10 +60,20 @@ test.describe("obsah z Directusu", () => {
     await page.reload();
     await expect(page).toHaveTitle("Automatizace | Filip Plass");
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${BASE_URL}/sluzby/automatizace`);
-    // Služba s firmou jako poskytovatelem (firma je v layoutu)
-    expect(await jsonLd(page)).toContainEqual(
+    // Služba s firmou jako poskytovatelem (firma je v layoutu) a cesta Úvod → Služby → služba
+    const data = await jsonLd(page);
+    expect(data).toContainEqual(
       expect.objectContaining({ "@type": "Service", name: "Automatizace", provider: { "@id": `${BASE_URL}/#firma` } }),
     );
+    expect(data).toContainEqual({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Úvod", item: `${BASE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "Služby", item: `${BASE_URL}/sluzby` },
+        { "@type": "ListItem", position: 3, name: "Automatizace", item: `${BASE_URL}/sluzby/automatizace` },
+      ],
+    });
   });
 
   test("kontakt: kontaktní osoba s telefonem a e-mailem a fakturační údaje", async ({ page }) => {
@@ -97,6 +112,26 @@ test.describe("obsah z Directusu", () => {
     await expect(page).toHaveTitle(new RegExp(title));
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${BASE_URL}/blog/${slug}`);
     await expect(page.locator('meta[property="og:type"]')).toHaveAttribute("content", "article");
+    // Článek s firmou jako autorem a cesta Úvod → Blog → článek
+    const data = await jsonLd(page);
+    expect(data).toContainEqual(
+      expect.objectContaining({
+        "@type": "BlogPosting",
+        headline: title,
+        url: `${BASE_URL}/blog/${slug}`,
+        author: expect.objectContaining({ "@id": `${BASE_URL}/#firma`, name: "Filip Plass" }),
+      }),
+    );
+    expect(data).toContainEqual(
+      expect.objectContaining({
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          expect.objectContaining({ position: 1, name: "Úvod" }),
+          expect.objectContaining({ position: 2, name: "Blog", item: `${BASE_URL}/blog` }),
+          expect.objectContaining({ position: 3, name: title, item: `${BASE_URL}/blog/${slug}` }),
+        ],
+      }),
+    );
   });
 
   test("neexistující stránka, služba i článek vrátí 404", async ({ page }) => {

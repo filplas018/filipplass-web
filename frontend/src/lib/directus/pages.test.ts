@@ -11,8 +11,15 @@ vi.mock("../runtime-env", () => ({
 
 vi.mock("./client", () => ({ fetchItems: vi.fn() }));
 
-const { BLOCK_COLLECTIONS, getPageByPermalink, getPagePermalinks, isValidPermalink, mapBlock, toPermalink } =
-  await import("./pages");
+const {
+  BLOCK_COLLECTIONS,
+  getBreadcrumbTrail,
+  getPageByPermalink,
+  getPagePermalinks,
+  isValidPermalink,
+  mapBlock,
+  toPermalink,
+} = await import("./pages");
 const fetchItemsMock = vi.mocked(fetchItems);
 
 const PUBLIC_URL = "https://cms.example.cz";
@@ -315,5 +322,43 @@ describe("getPagePermalinks", () => {
       sort: "sort,id",
       limit: "-1",
     });
+  });
+});
+
+describe("getBreadcrumbTrail", () => {
+  it("nadřazené publikované stránky od úvodní v pořadí cesty, nakonec stránka sama", async () => {
+    // CMS vrací stránky v libovolném pořadí
+    fetchItemsMock.mockResolvedValue([
+      { title: "Tým", permalink: "/o-nas/tym" },
+      { title: "Úvod", permalink: "/" },
+      { title: "O nás", permalink: "/o-nas" },
+    ]);
+
+    await expect(getBreadcrumbTrail("/o-nas/tym/jana", "Jana")).resolves.toEqual([
+      { name: "Úvod", path: "/" },
+      { name: "O nás", path: "/o-nas" },
+      { name: "Tým", path: "/o-nas/tym" },
+      { name: "Jana", path: "/o-nas/tym/jana" },
+    ]);
+    expect(fetchItemsMock).toHaveBeenCalledExactlyOnceWith("http://acme_directus:8055", "pages", {
+      fields: "title,permalink",
+      "filter[status][_eq]": "published",
+      "filter[permalink][_in]": "/,/o-nas,/o-nas/tym",
+      limit: "-1",
+    });
+  });
+
+  it("nadřazenou adresu bez stránky v CMS vynechá", async () => {
+    fetchItemsMock.mockResolvedValue([{ title: "Úvod", permalink: "/" }]);
+
+    await expect(getBreadcrumbTrail("/sluzby/automatizace", "Automatizace")).resolves.toEqual([
+      { name: "Úvod", path: "/" },
+      { name: "Automatizace", path: "/sluzby/automatizace" },
+    ]);
+  });
+
+  it("úvodní stránka navigaci nemá a CMS se neptá", async () => {
+    await expect(getBreadcrumbTrail("/", "Úvod")).resolves.toEqual([]);
+    expect(fetchItemsMock).not.toHaveBeenCalled();
   });
 });
